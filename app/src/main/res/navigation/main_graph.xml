@@ -7,7 +7,11 @@
     <fragment
         android:id="@+id/searchFragment"
         android:name="ru.practicum.android.diploma.search.ui.SearchFragment"
-        android:label="SearchFragment" />
+        android:label="SearchFragment">
+        <action
+            android:id="@+id/action_searchFragment_to_filterFragment"
+            app:destination="@id/filterFragment" />
+    </fragment>
     <fragment
         android:id="@+id/collaboratorsFragment"
         android:name="ru.practicum.android.diploma.collaborators.ui.CollaboratorsFragment"
@@ -16,4 +20,8 @@
         android:id="@+id/favouritesFragment"
         android:name="ru.practicum.android.diploma.favourites.ui.FavouritesFragment"
         android:label="FavouritesFragment" />
+    <fragment
+        android:id="@+id/filterFragment"
+        android:name="ru.practicum.android.diploma.search.ui.FilterFragment"
+        android:label="FilterFragment" />
 </navigation>
