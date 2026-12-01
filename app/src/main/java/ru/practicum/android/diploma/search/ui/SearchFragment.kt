@@ -13,9 +13,10 @@ class SearchFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         return ComposeView(requireContext()).apply {
             setContent {
-                Search {
-                    findNavController().navigate(R.id.action_searchFragment_to_filterFragment)
-                }
+                Search(
+                    onFilterClick = { findNavController().navigate(R.id.action_searchFragment_to_filterFragment) },
+                    onJobClick = { findNavController().navigate(R.id.action_searchFragment_to_detailFragment) }
+                )
             }
         }
     }
