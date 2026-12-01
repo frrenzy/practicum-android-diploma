@@ -6,7 +6,6 @@ import androidx.room.TypeConverters
 import ru.practicum.android.diploma.favourites.data.db.dao.FavouriteJobsDao
 import ru.practicum.android.diploma.favourites.data.db.entities.JobEntity
 
-
 @Database(
     version = 1,
     entities = [JobEntity::class]

@@ -17,61 +17,61 @@ import ru.practicum.android.diploma.common.data.Schedule
 @ProvidedTypeConverter
 class DbTypeConverter(private val gson: Gson) {
     @TypeConverter
-    fun from(obj: Salary?): String = gson.toJson(obj)
+    fun fromSalary(obj: Salary?): String = gson.toJson(obj)
 
     @TypeConverter
     fun toSalary(value: String): Salary? = gson.fromJson(value, Salary::class.java)
 
     @TypeConverter
-    fun from(obj: Address?): String = gson.toJson(obj)
+    fun fromAddress(obj: Address?): String = gson.toJson(obj)
 
     @TypeConverter
     fun toAddress(value: String): Address? = gson.fromJson(value, Address::class.java)
 
     @TypeConverter
-    fun from(obj: Experience?): String = gson.toJson(obj)
+    fun fromExperience(obj: Experience?): String = gson.toJson(obj)
 
     @TypeConverter
-    fun toExpirience(value: String): Experience? = gson.fromJson(value, Experience::class.java)
+    fun toExperience(value: String): Experience? = gson.fromJson(value, Experience::class.java)
 
     @TypeConverter
-    fun from(obj: Schedule?): String = gson.toJson(obj)
+    fun fromSchedule(obj: Schedule?): String = gson.toJson(obj)
 
     @TypeConverter
     fun toSchedule(value: String): Schedule? = gson.fromJson(value, Schedule::class.java)
 
     @TypeConverter
-    fun from(obj: Employment?): String = gson.toJson(obj)
+    fun fromEmployment(obj: Employment?): String = gson.toJson(obj)
 
     @TypeConverter
     fun toEmployment(value: String): Employment? = gson.fromJson(value, Employment::class.java)
 
     @TypeConverter
-    fun from(obj: Contacts?): String = gson.toJson(obj)
+    fun fromContacts(obj: Contacts?): String = gson.toJson(obj)
 
     @TypeConverter
     fun toContacts(value: String): Contacts? = gson.fromJson(value, Contacts::class.java)
 
     @TypeConverter
-    fun from(obj: Employer): String = gson.toJson(obj)
+    fun fromEmployer(obj: Employer): String = gson.toJson(obj)
 
     @TypeConverter
     fun toEmployer(value: String): Employer = gson.fromJson(value, Employer::class.java)
 
     @TypeConverter
-    fun from(obj: FilterArea): String = gson.toJson(obj)
+    fun fromFilterArea(obj: FilterArea): String = gson.toJson(obj)
 
     @TypeConverter
     fun toFilterArea(value: String): FilterArea = gson.fromJson(value, FilterArea::class.java)
 
     @TypeConverter
-    fun from(obj: FilterIndustry): String = gson.toJson(obj)
+    fun fromFilterIndustry(obj: FilterIndustry): String = gson.toJson(obj)
 
     @TypeConverter
     fun toFilterIndustry(value: String): FilterIndustry = gson.fromJson(value, FilterIndustry::class.java)
 
     @TypeConverter
-    fun from(obj: List<String>): String = gson.toJson(obj)
+    fun fromStringList(obj: List<String>): String = gson.toJson(obj)
 
     @TypeConverter
     fun toStringList(value: String): List<String> = gson.fromJson(value, object : TypeToken<List<String>>() {}.type)

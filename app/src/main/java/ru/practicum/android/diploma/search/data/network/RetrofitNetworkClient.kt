@@ -5,7 +5,6 @@ import ru.practicum.android.diploma.search.data.NetworkClient
 import ru.practicum.android.diploma.search.data.dto.JobDetailRequest
 import ru.practicum.android.diploma.search.data.dto.JobSearchRequest
 
-
 class RetrofitNetworkClient(private val vacanciesService: VacanciesAPIService) : NetworkClient {
     override suspend fun searchJobs(dto: JobSearchRequest): Response {
         try {
@@ -15,9 +14,9 @@ class RetrofitNetworkClient(private val vacanciesService: VacanciesAPIService) :
             }
             val response = vacanciesService.search(queryMap)
 
-            return response.apply { resultCode = 200 }
+            return response.apply { resultCode = ok }
         } catch (_: Throwable) {
-            return Response().apply { resultCode = 500 }
+            return Response().apply { resultCode = error }
         }
     }
 
@@ -25,9 +24,14 @@ class RetrofitNetworkClient(private val vacanciesService: VacanciesAPIService) :
         try {
             val response = vacanciesService.getDetail(dto.id)
 
-            return response.apply { resultCode = 200 }
+            return response.apply { resultCode = ok }
         } catch (_: Throwable) {
-            return Response().apply { resultCode = 500 }
+            return Response().apply { resultCode = error }
         }
+    }
+
+    companion object {
+        const val ok = 200
+        const val error = 500
     }
 }
