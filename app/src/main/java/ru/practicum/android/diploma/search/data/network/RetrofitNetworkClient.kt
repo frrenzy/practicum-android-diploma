@@ -1,12 +1,20 @@
 package ru.practicum.android.diploma.search.data.network
 
+import ru.practicum.android.diploma.common.util.InternetConnectionService
 import ru.practicum.android.diploma.common.util.Response
 import ru.practicum.android.diploma.search.data.NetworkClient
 import ru.practicum.android.diploma.search.data.dto.JobDetailRequest
 import ru.practicum.android.diploma.search.data.dto.JobSearchRequest
 
-class RetrofitNetworkClient(private val vacanciesService: VacanciesAPIService) : NetworkClient {
+class RetrofitNetworkClient(
+    private val vacanciesService: VacanciesAPIService,
+    private val internetConnectionService: InternetConnectionService
+) : NetworkClient {
     override suspend fun searchJobs(dto: JobSearchRequest): Response {
+        if (!internetConnectionService.isInternetAvailable()) {
+            return Response().apply { resultCode = noInternet }
+        }
+
         try {
             val queryMap = buildMap {
                 dto.salary?.let { put("salary", it.toString()) }
@@ -21,6 +29,10 @@ class RetrofitNetworkClient(private val vacanciesService: VacanciesAPIService) :
     }
 
     override suspend fun getJobDetail(dto: JobDetailRequest): Response {
+        if (!internetConnectionService.isInternetAvailable()) {
+            return Response().apply { resultCode = noInternet }
+        }
+
         try {
             val response = vacanciesService.getDetail(dto.id)
 
@@ -33,5 +45,6 @@ class RetrofitNetworkClient(private val vacanciesService: VacanciesAPIService) :
     companion object {
         const val ok = 200
         const val error = 500
+        const val noInternet = 501
     }
 }

@@ -18,7 +18,24 @@ import androidx.compose.ui.unit.dp
 import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.common.ui.theme.Dimens
 
-enum class IconName(@param:DrawableRes val resId: Int) {
+@Composable
+fun LocalIcon(
+    icon: IconName,
+    modifier: Modifier = Modifier,
+    tint: Color = MaterialTheme.colorScheme.onSurface,
+    size: Dp = Dimens.IconSize,
+) {
+    Box(modifier = modifier) {
+        Icon(
+            painter = painterResource(icon.resId),
+            tint = tint,
+            contentDescription = null,
+            modifier = Modifier.size(size)
+        )
+    }
+}
+
+enum class IconName(@DrawableRes val resId: Int) {
     ArrowBack(R.drawable.ic_arrow_back_24),
     ArrowForward(R.drawable.ic_arrow_forward_24),
     BoxEmpty(R.drawable.ic_box_empty_24),
@@ -36,23 +53,6 @@ enum class IconName(@param:DrawableRes val resId: Int) {
     Search(R.drawable.ic_search_24),
     Share(R.drawable.ic_share_24),
     Team(R.drawable.ic_team_24),
-}
-
-@Composable
-fun LocalIcon(
-    icon: IconName,
-    modifier: Modifier = Modifier,
-    tint: Color = MaterialTheme.colorScheme.onSurface,
-    size: Dp = Dimens.IconSize,
-) {
-    Box(modifier = modifier) {
-        Icon(
-            painter = painterResource(icon.resId),
-            tint = tint,
-            contentDescription = null,
-            modifier = Modifier.size(size)
-        )
-    }
 }
 
 @Preview

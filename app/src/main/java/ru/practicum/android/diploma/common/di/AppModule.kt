@@ -8,7 +8,6 @@ import org.koin.dsl.module
 import ru.practicum.android.diploma.App
 import ru.practicum.android.diploma.common.data.db.AppDatabase
 import ru.practicum.android.diploma.common.data.db.DbTypeConverter
-import ru.practicum.android.diploma.common.util.InternetConnectionService
 
 val appModule = module {
     single {
@@ -18,10 +17,6 @@ val appModule = module {
 
     single {
         Gson()
-    }
-
-    single {
-        InternetConnectionService(androidContext())
     }
 
     single {
