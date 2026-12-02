@@ -5,22 +5,19 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.databinding.ActivityRootBinding
 
 class RootActivity : AppCompatActivity() {
-
     private lateinit var binding: ActivityRootBinding
 
-//    private val fragmentsWithoutBottomNav =
-//        listOf(
-//            R.id.playerFragment,
-//            R.id.createPlaylistFragment,
-//            R.id.playlistFragment,
-//            R.id.editPlaylistFragment,
-//        )
+    private val fragmentsWithoutBottomNav =
+        listOf(
+            R.id.detailFragment,
+        )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,7 +29,7 @@ class RootActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
@@ -41,9 +38,9 @@ class RootActivity : AppCompatActivity() {
 
         val navController = navHostFragment.navController
 
-//        navController.addOnDestinationChangedListener { _, destination, _ ->
-//            binding.bottomNav.isVisible = !fragmentsWithoutBottomNav.contains(destination.id)
-//        }
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            binding.bottomNav.isVisible = !fragmentsWithoutBottomNav.contains(destination.id)
+        }
 
         binding.bottomNav.setupWithNavController(navController)
     }
