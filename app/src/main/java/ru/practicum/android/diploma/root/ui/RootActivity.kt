@@ -11,6 +11,7 @@ import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.databinding.ActivityRootBinding
 
 class RootActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityRootBinding
 
 //    private val fragmentsWithoutBottomNav =
@@ -25,16 +26,19 @@ class RootActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
+
         binding = ActivityRootBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             insets
         }
 
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.root_container) as NavHostFragment
+
         val navController = navHostFragment.navController
 
 //        navController.addOnDestinationChangedListener { _, destination, _ ->

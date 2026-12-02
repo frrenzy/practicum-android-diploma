@@ -43,6 +43,7 @@
     <style name="TextAppearance.Diploma.BottomNavigation"
         parent="TextAppearance.Diploma.Regular12">
         <item name="android:textColor">@color/bottom_navigation_item_color</item>
+        <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="Widget.Diploma.BottomNavigationView"
@@ -63,6 +64,7 @@
 
         <item name="itemPaddingTop">@dimen/padding_medium</item>
         <item name="itemPaddingBottom">@dimen/padding_medium</item>
+        <item name="iconLabelSpacing">0dp</item>
 
         <item name="itemActiveIndicatorStyle">@null</item>
         <item name="labelVisibilityMode">labeled</item>
