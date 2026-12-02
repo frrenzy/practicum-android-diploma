@@ -30,6 +30,7 @@ enum class IconName(@param:DrawableRes val resId: Int) {
     FilterFilled(R.drawable.ic_filter_filled_24),
     HeartEmpty(R.drawable.ic_heart_empty_24),
     HeartFilled(R.drawable.ic_heart_filled_24),
+    Home(R.drawable.ic_home_24),
     Loader(R.drawable.ic_loader_48),
     Placeholder(R.drawable.ic_placeholder_32),
     Search(R.drawable.ic_search_24),

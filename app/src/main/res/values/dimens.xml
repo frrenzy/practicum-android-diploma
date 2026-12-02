@@ -8,6 +8,7 @@
     <dimen name="icon_size">24dp</dimen>
     <dimen name="search_field_height">56dp</dimen>
     <dimen name="corner_radius">12dp</dimen>
+    <dimen name="divider_height">1dp</dimen>
 
     <dimen name="text_size_small">12sp</dimen>
     <dimen name="text_size_medium">16sp</dimen>
