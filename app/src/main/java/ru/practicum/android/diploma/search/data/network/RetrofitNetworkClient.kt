@@ -1,5 +1,6 @@
 package ru.practicum.android.diploma.search.data.network
 
+import okio.IOException
 import ru.practicum.android.diploma.common.util.InternetConnectionService
 import ru.practicum.android.diploma.common.util.Response
 import ru.practicum.android.diploma.search.data.NetworkClient
@@ -23,6 +24,8 @@ class RetrofitNetworkClient(
             val response = vacanciesService.search(queryMap)
 
             return response.apply { resultCode = ok }
+        } catch (_: IOException) {
+            return Response().apply { resultCode = noInternet }
         } catch (_: Throwable) {
             return Response().apply { resultCode = error }
         }
