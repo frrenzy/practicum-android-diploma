@@ -1,9 +1,11 @@
 package ru.practicum.android.diploma.common.di
 
+import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import ru.practicum.android.diploma.BuildConfig
 import ru.practicum.android.diploma.common.util.InternetConnectionService
 import ru.practicum.android.diploma.search.data.NetworkClient
 import ru.practicum.android.diploma.search.data.network.RetrofitNetworkClient
@@ -16,10 +18,22 @@ val searchModule = module {
         InternetConnectionService(androidContext())
     }
 
+    single {
+        OkHttpClient.Builder().addInterceptor { chain ->
+            val requestWithAuth = chain.request()
+                .newBuilder()
+                .header("Authorization", "Bearer ${BuildConfig.API_ACCESS_TOKEN}")
+                .build()
+            chain.proceed(requestWithAuth)
+        }
+            .build()
+    }
+
     single<VacanciesAPIService> {
         Retrofit
             .Builder()
             .baseUrl(TRACK_SERVICE_BASE_URL)
+            .client(get())
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(VacanciesAPIService::class.java)
