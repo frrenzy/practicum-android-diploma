@@ -25,11 +25,10 @@ class DetailViewModel(
             withContext(Dispatchers.IO) {
                 _job.value = State.Loading
 
-                interactor.getDetail(jobId).collect {
-                    _job.value = when (it) {
-                        is SearchResult.Success -> State.Data(it.job)
-                        is SearchResult.Error -> State.Error
-                    }
+                val resource = interactor.getDetail(jobId)
+                _job.value = when (resource) {
+                    is SearchResult.Success -> State.Data(resource.job)
+                    is SearchResult.Error -> State.Error
                 }
             }
         }

@@ -25,7 +25,6 @@ import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.common.domain.models.Address
 import ru.practicum.android.diploma.common.domain.models.FilterArea
 import ru.practicum.android.diploma.common.ui.theme.Dimens
-import ru.practicum.android.diploma.common.util.imageRequest
 import ru.practicum.android.diploma.common.domain.models.Employer as EmployerModel
 
 @Composable
@@ -48,7 +47,7 @@ fun Employer(employer: EmployerModel, address: Address?, area: FilterArea) {
             .padding(Dimens.PaddingLarge)
     ) {
         AsyncImage(
-            model = imageRequest(employer.logo, context),
+            model = employer.logo,
             contentDescription = null,
             contentScale = ContentScale.Fit,
             placeholder = painterResource(R.drawable.ic_placeholder_32),

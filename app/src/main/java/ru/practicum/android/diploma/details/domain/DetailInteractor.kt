@@ -1,10 +1,9 @@
 package ru.practicum.android.diploma.details.domain
 
-import kotlinx.coroutines.flow.Flow
 import ru.practicum.android.diploma.common.domain.models.JobDetail
 
 interface DetailInteractor {
-    fun getDetail(jobId: String): Flow<SearchResult>
+    suspend fun getDetail(jobId: String): SearchResult
 }
 
 sealed interface SearchResult {

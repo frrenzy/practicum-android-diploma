@@ -12,4 +12,23 @@ object Dimens {
     val ButtonIconSize = 48.dp
     val SearchFieldHeight = 56.dp
     val CornerRadius = 12.dp
+
+    val JobLogoSize = 48.dp
+    val JobLogoPlaceholderSize = 32.dp
+    val JobLogoCornerRadius = 12.dp
+    val JobLogoBorderWidth = 1.dp
+    val JobCardSpacing = 16.dp
+    val LoaderSize = 48.dp
+
+    val SearchHeaderHeight = 64.dp
+    val SearchIllustrationWidth = 328.dp
+    val SearchIllustrationHeight = 223.dp
+    val SearchCounterCornerRadius = 50.dp
+    val SearchCounterHorizontalPadding = 12.dp
+    val SearchCounterVerticalPadding = 4.dp
+    val LoaderStrokeWidth = 4.dp
+
+    val SearchErrorIllustrationWidth = 328.dp
+    val SearchErrorIllustrationHeight = 223.dp
+    val SearchErrorTextSpacing = 16.dp
 }

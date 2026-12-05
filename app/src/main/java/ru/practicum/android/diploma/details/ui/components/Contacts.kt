@@ -67,14 +67,16 @@ fun Contacts(contacts: Contacts?) {
             verticalArrangement = Arrangement.spacedBy(Dimens.PaddingSmall),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Row {
-                Text(text = stringResource(R.string.job_email) + ": ", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    text = contacts.email,
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.clickable(enabled = true) {
-                        viewModel.openEmail(contacts.email)
-                    })
+            if (contacts.email.isNotEmpty()) {
+                Row {
+                    Text(text = stringResource(R.string.job_email) + ": ", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = contacts.email,
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.clickable(enabled = true) {
+                            viewModel.openEmail(contacts.email)
+                        })
+                }
             }
 
             contacts.phones.forEach {
