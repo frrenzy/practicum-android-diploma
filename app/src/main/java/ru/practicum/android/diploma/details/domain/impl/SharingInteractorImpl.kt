@@ -1,7 +1,7 @@
 package ru.practicum.android.diploma.details.domain.impl
 
-import com.example.playlistmaker.sharing.domain.SharingInteractor
 import ru.practicum.android.diploma.details.domain.ExternalNavigator
+import ru.practicum.android.diploma.details.domain.SharingInteractor
 
 class SharingInteractorImpl(
     private val externalNavigator: ExternalNavigator,

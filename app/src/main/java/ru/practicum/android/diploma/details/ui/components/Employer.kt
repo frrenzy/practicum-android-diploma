@@ -1,6 +1,5 @@
 package ru.practicum.android.diploma.details.ui.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,7 +15,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -35,8 +33,6 @@ private fun Location(address: Address?, areaName: String) {
 
 @Composable
 fun Employer(employer: EmployerModel, address: Address?, area: FilterArea) {
-    val context = LocalContext.current
-
     Row(
         horizontalArrangement = Arrangement.spacedBy(Dimens.PaddingMedium),
         verticalAlignment = Alignment.CenterVertically,
@@ -51,9 +47,6 @@ fun Employer(employer: EmployerModel, address: Address?, area: FilterArea) {
             contentDescription = null,
             contentScale = ContentScale.Fit,
             placeholder = painterResource(R.drawable.ic_placeholder_32),
-            onError = { state ->
-                Log.d("EMPLOYER", "Employer: ${state.result.throwable}")
-            },
             modifier = Modifier
                 .size(48.dp)
         )
@@ -65,28 +58,32 @@ fun Employer(employer: EmployerModel, address: Address?, area: FilterArea) {
     }
 }
 
+private val employer = EmployerModel(
+    id = "1",
+    name = "Eдa",
+    logo = "https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg"
+)
+private val address = Address(
+    id = "1",
+    city = "Санкт-Петербург",
+    street = "Невский проспект",
+    building = "2",
+    raw = "Санкт-Петербург, Невский проспект, 2",
+)
+private val area = FilterArea(
+    id = 2,
+    name = "Санкт-Петербург",
+    parentId = 113,
+    areas = emptyList(),
+)
+
 @Preview
 @Composable
 private fun EmployerPreviewWithAddress() {
     Employer(
-        employer = EmployerModel(
-            id = "1",
-            name = "Eдa",
-            logo = "https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg"
-        ),
-        address = Address(
-            id = "1",
-            city = "Санкт-Петербург",
-            street = "Невский проспект",
-            building = "2",
-            raw = "Санкт-Петербург, Невский проспект, 2",
-        ),
-        area = FilterArea(
-            id = 2,
-            name = "Санкт-Петербург",
-            parentId = 113,
-            areas = emptyList(),
-        )
+        employer = employer,
+        address = address,
+        area = area
     )
 }
 
@@ -94,17 +91,8 @@ private fun EmployerPreviewWithAddress() {
 @Composable
 private fun EmployerPreviewWithoutAddress() {
     Employer(
-        employer = EmployerModel(
-            id = "1",
-            name = "Eдa",
-            logo = "https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg"
-        ),
+        employer = employer,
         address = null,
-        area = FilterArea(
-            id = 2,
-            name = "Санкт-Петербург",
-            parentId = 113,
-            areas = emptyList(),
-        )
+        area = area
     )
 }

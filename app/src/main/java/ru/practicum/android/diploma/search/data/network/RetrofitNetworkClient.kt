@@ -62,12 +62,12 @@ class RetrofitNetworkClient(
             return Response().apply { resultCode = noInternet }
         }
 
-        try {
+        return try {
             val response = vacanciesService.getDetail(dto.id)
 
-            return response.apply { resultCode = ok }
+            response.apply { resultCode = ok }
         } catch (e: Throwable) {
-            return Response().apply { resultCode = error }
+            Response().apply { resultCode = error }
         }
     }
 }

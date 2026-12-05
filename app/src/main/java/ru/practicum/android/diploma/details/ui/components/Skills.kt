@@ -44,7 +44,6 @@ fun Skills(skills: List<String>) {
     }
 }
 
-
 @Preview
 @Composable
 private fun SkillsPreview() {

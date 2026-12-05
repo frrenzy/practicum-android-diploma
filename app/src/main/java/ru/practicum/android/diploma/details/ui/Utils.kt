@@ -12,19 +12,24 @@ import ru.practicum.android.diploma.common.ui.theme.BodyLarge
 import ru.practicum.android.diploma.common.ui.theme.TitleLarge
 import ru.practicum.android.diploma.common.ui.theme.TitleMedium
 
+private const val H3 = 1.3f
+private const val H2 = 1.4f
+
 // offsets и bulletRanges делал с нейронкой, осознаю только на 80%
 fun Spanned.toAnnotatedString(): AnnotatedString = buildAnnotatedString {
     val spanned = this@toAnnotatedString
     val bulletSpans = spanned.getSpans(0, spanned.length, BulletSpan::class.java)
     val bulletStarts = bulletSpans.map { spanned.getSpanStart(it) }.toSet()
-    val inBullet = { idx: Int -> bulletSpans.any { idx in spanned.getSpanStart(it)..spanned.getSpanEnd(it) } }
+    val inBullet = { idx: Int ->
+        bulletSpans.any { idx in spanned.getSpanStart(it)..spanned.getSpanEnd(it) }
+    }
     val bulletPrefix = "\u2022\t"
 
     // 1. Build text in one pass while tracking mapped indices
     val offsets = IntArray(spanned.length + 1)
     for ((i, c) in spanned.withIndex()) {
         val skipNewline =
-            c == '\n' && (length == 0 || (toAnnotatedString().last() == '\n' && (inBullet(i) || (i + 1) in bulletStarts)))
+            c == '\n' && (length == 0 || toAnnotatedString().last() == '\n' && (inBullet(i) || i + 1 in bulletStarts))
         if (!skipNewline) {
             if (i in bulletStarts) append(bulletPrefix)
             offsets[i] = length
@@ -52,8 +57,8 @@ fun Spanned.toAnnotatedString(): AnnotatedString = buildAnnotatedString {
 
         when (span) {
             is RelativeSizeSpan -> when (span.sizeChange) {
-                1.3f -> addStyle(TitleMedium.toSpanStyle(), start, end)
-                1.4f -> addStyle(TitleLarge.toSpanStyle(), start, end)
+                H3 -> addStyle(TitleMedium.toSpanStyle(), start, end)
+                H2 -> addStyle(TitleLarge.toSpanStyle(), start, end)
             }
 
             is BulletSpan -> {
@@ -68,13 +73,20 @@ fun Spanned.toAnnotatedString(): AnnotatedString = buildAnnotatedString {
     bulletRanges.sortedBy { it.first }
         .fold(mutableListOf<IntRange>()) { acc, range ->
             val last = acc.lastOrNull()
-            if (last != null && range.first <= last.last + 1) acc[acc.lastIndex] =
-                last.first..maxOf(last.last, range.last)
-            else acc += range
+            if (last != null && range.first <= last.last + 1) {
+                acc[acc.lastIndex] =
+                    last.first..maxOf(last.last, range.last)
+            } else {
+                acc += range
+            }
             acc
         }
         .forEach { range ->
-            val end = if (range.last > range.first && text[range.last - 1] == '\n') range.last - 1 else range.last
+            val end = if (range.last > range.first && text[range.last - 1] == '\n') {
+                range.last - 1
+            } else {
+                range.last
+            }
             if (range.first < end) {
                 addStyle(ParagraphStyle(textIndent = TextIndent(firstLine = 8.sp, restLine = 20.sp)), range.first, end)
             }

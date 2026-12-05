@@ -30,7 +30,8 @@ private fun Phone(phone: Phone) {
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.clickable(enabled = true) {
                     viewModel.openPhone(phone.formatted)
-                })
+                }
+            )
         }
     } else {
         Row {
@@ -41,7 +42,8 @@ private fun Phone(phone: Phone) {
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.clickable(enabled = true) {
                         viewModel.openPhone(phone.formatted)
-                    })
+                    }
+                )
                 Text(text = phone.comment, style = MaterialTheme.typography.bodySmall)
             }
 
@@ -75,7 +77,8 @@ fun Contacts(contacts: Contacts?) {
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.clickable(enabled = true) {
                             viewModel.openEmail(contacts.email)
-                        })
+                        }
+                    )
                 }
             }
 

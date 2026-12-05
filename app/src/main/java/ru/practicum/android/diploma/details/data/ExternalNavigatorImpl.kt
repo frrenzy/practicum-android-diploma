@@ -25,7 +25,7 @@ class ExternalNavigatorImpl(private val context: Context) : ExternalNavigator {
 
     override fun openPhone(phone: String) {
         val shareIntent = Intent(Intent.ACTION_DIAL).apply {
-            data = ("tel:$phone").toUri()
+            data = "tel:$phone".toUri()
         }
 
         val chooserIntent =

@@ -16,7 +16,7 @@ class DetailRepositoryImpl(private val networkClient: NetworkClient, private val
         val response = networkClient.getJobDetail(JobDetailRequest(jobId))
 
         return when (response.resultCode) {
-            ok if (response is JobDetailDto) -> {
+            ok if response is JobDetailDto -> {
                 val model = converter.from(response)
                 NetworkResource.Success(model)
             }

@@ -46,22 +46,26 @@ fun Terms(experience: Experience?, schedule: Schedule?, employment: Employment?)
     }
 }
 
+private val experience = Experience(
+    id = "1",
+    name = "1-3 goda",
+)
+private val employment = Employment(
+    id = "1",
+    name = "Full week",
+)
+private val schedule = Schedule(
+    id = "1",
+    name = "Remote"
+)
+
 @Preview
 @Composable
 private fun TermsPreviewFull() {
     Terms(
-        experience = Experience(
-            id = "1",
-            name = "1-3 goda",
-        ),
-        employment = Employment(
-            id = "1",
-            name = "Full week",
-        ),
-        schedule = Schedule(
-            id = "1",
-            name = "Remote"
-        )
+        experience = experience,
+        employment = employment,
+        schedule = schedule,
     )
 }
 
@@ -70,14 +74,8 @@ private fun TermsPreviewFull() {
 private fun TermsPreviewWithoutExperience() {
     Terms(
         experience = null,
-        employment = Employment(
-            id = "1",
-            name = "Full week",
-        ),
-        schedule = Schedule(
-            id = "1",
-            name = "Remote"
-        )
+        employment = employment,
+        schedule = schedule
     )
 }
 
@@ -85,15 +83,9 @@ private fun TermsPreviewWithoutExperience() {
 @Composable
 private fun TermsPreviewWithoutEmployment() {
     Terms(
-        experience = Experience(
-            id = "1",
-            name = "1-3 goda",
-        ),
+        experience = experience,
         employment = null,
-        schedule = Schedule(
-            id = "1",
-            name = "Remote"
-        )
+        schedule = schedule
     )
 }
 
@@ -101,14 +93,8 @@ private fun TermsPreviewWithoutEmployment() {
 @Composable
 private fun TermsPreviewWithoutSchedule() {
     Terms(
-        experience = Experience(
-            id = "1",
-            name = "1-3 goda",
-        ),
-        employment = Employment(
-            id = "1",
-            name = "Full week",
-        ),
+        experience = experience,
+        employment = employment,
         schedule = null,
     )
 }

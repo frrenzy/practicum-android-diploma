@@ -1,4 +1,4 @@
-package com.example.playlistmaker.sharing.domain
+package ru.practicum.android.diploma.details.domain
 
 interface SharingInteractor {
     fun shareJob(url: String)

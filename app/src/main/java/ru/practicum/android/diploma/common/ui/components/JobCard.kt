@@ -22,14 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
-import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.common.domain.models.JobCard
-import ru.practicum.android.diploma.common.domain.models.Salary
 import ru.practicum.android.diploma.common.ui.theme.Dimens
-import java.text.NumberFormat
-import java.util.Locale
 
 @Composable
 fun JobCard(

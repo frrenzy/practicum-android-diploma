@@ -2,7 +2,6 @@ package ru.practicum.android.diploma.details.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.playlistmaker.sharing.domain.SharingInteractor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -11,6 +10,7 @@ import kotlinx.coroutines.withContext
 import ru.practicum.android.diploma.common.domain.models.JobDetail
 import ru.practicum.android.diploma.details.domain.DetailInteractor
 import ru.practicum.android.diploma.details.domain.SearchResult
+import ru.practicum.android.diploma.details.domain.SharingInteractor
 
 class DetailViewModel(
     private val interactor: DetailInteractor,
