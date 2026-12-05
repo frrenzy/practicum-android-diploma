@@ -3,4 +3,15 @@
     <string name="team">Команда</string>
     <string name="favourites">Избранное</string>
     <string name="main">Главная</string>
+    <string name="salary_from">от %1$d</string>
+    <string name="salary_to">до %1$d</string>
+    <string name="job_experience">Требуемый опыт</string>
+    <string name="job_skills">Ключевые навыки</string>
+    <string name="marker">•</string>
+    <string name="job_contacts">Контакты</string>
+    <string name="job_email">email</string>
+    <string name="job">Вакансия</string>
+    <string name="share_job">Поделиться вакансией</string>
+    <string name="share_email">Написать email</string>
+    <string name="share_phone">Позвонить</string>
 </resources>

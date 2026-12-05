@@ -1,9 +1,13 @@
 package ru.practicum.android.diploma.search.data.network
 
+import android.util.Log
 import okio.IOException
 import ru.practicum.android.diploma.common.util.InternetConnectionService
 import ru.practicum.android.diploma.common.util.Response
 import ru.practicum.android.diploma.search.data.NetworkClient
+import ru.practicum.android.diploma.search.data.NetworkClient.Companion.error
+import ru.practicum.android.diploma.search.data.NetworkClient.Companion.noInternet
+import ru.practicum.android.diploma.search.data.NetworkClient.Companion.ok
 import ru.practicum.android.diploma.search.data.dto.JobDetailRequest
 import ru.practicum.android.diploma.search.data.dto.JobSearchRequest
 
@@ -33,21 +37,19 @@ class RetrofitNetworkClient(
 
     override suspend fun getJobDetail(dto: JobDetailRequest): Response {
         if (!internetConnectionService.isInternetAvailable()) {
+            Log.d("HUI", "getJobDetail: no internet")
             return Response().apply { resultCode = noInternet }
         }
 
         try {
             val response = vacanciesService.getDetail(dto.id)
+            Log.d("HUI", "getJobDetail: $response")
 
             return response.apply { resultCode = ok }
-        } catch (_: Throwable) {
+        } catch (e: Throwable) {
+            Log.d("HUI", "getJobDetail: some error $e")
             return Response().apply { resultCode = error }
         }
     }
 
-    companion object {
-        const val ok = 200
-        const val error = 500
-        const val noInternet = 501
-    }
 }
