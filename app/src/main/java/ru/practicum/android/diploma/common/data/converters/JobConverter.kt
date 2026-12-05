@@ -26,23 +26,22 @@ object JobConverter {
             )
         }
 
-
-    fun map(entity: JobEntity) = with(entity) {
+    fun map(entity: JobEntity?) = entity?.let {
         JobDetail(
-            id = id,
-            name = name,
-            description = description,
-            salary = salary.toDomain(),
-            address = address.toDomain(),
-            experience = experience.toDomain(),
-            schedule = schedule.toDomain(),
-            employment = employment.toDomain(),
-            contacts = contacts.toDomain(),
-            employer = employer.toDomain(),
-            area = area.toDomain(),
-            skills = skills,
-            url = url,
-            industry = industry.toDomain(),
+            id = it.id,
+            name = it.name,
+            description = it.description,
+            salary = it.salary.toDomain(),
+            address = it.address.toDomain(),
+            experience = it.experience.toDomain(),
+            schedule = it.schedule.toDomain(),
+            employment = it.employment.toDomain(),
+            contacts = it.contacts.toDomain(),
+            employer = it.employer.toDomain(),
+            area = it.area.toDomain(),
+            skills = it.skills,
+            url = it.url,
+            industry = it.industry.toDomain(),
         )
     }
 

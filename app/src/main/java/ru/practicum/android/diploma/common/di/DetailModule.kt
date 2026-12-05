@@ -31,6 +31,6 @@ val detailModule = module {
     }
 
     viewModel {
-        DetailViewModel(get(), get())
+        DetailViewModel(get(), get(), get())
     }
 }

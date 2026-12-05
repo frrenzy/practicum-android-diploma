@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -29,7 +31,6 @@ import ru.practicum.android.diploma.common.ui.components.Loader
 import ru.practicum.android.diploma.common.ui.theme.Dimens
 import ru.practicum.android.diploma.favourites.presentation.FavouritesViewModel
 import ru.practicum.android.diploma.favourites.presentation.FavouritesViewModel.State
-
 
 @Composable
 private fun Empty() {
@@ -60,9 +61,21 @@ private fun Empty() {
 
 @Composable
 private fun JobList(jobs: List<JobCard>, onJobClick: (jobId: String) -> Unit) {
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
-        items(jobs) { job ->
-            JobCard(job = job, onClick = onJobClick)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(Dimens.ScreenPadding)
+    ) {
+        Text(
+            text = stringResource(R.string.favourites),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.height(Dimens.SearchHeaderHeight)
+        )
+
+        LazyColumn(modifier = Modifier.fillMaxSize()) {
+            items(jobs) { job ->
+                JobCard(job = job, onClick = onJobClick)
+            }
         }
     }
 }
