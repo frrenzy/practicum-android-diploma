@@ -1,6 +1,5 @@
 package ru.practicum.android.diploma.details.ui.components
 
-import android.util.Log
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,7 +21,6 @@ import ru.practicum.android.diploma.details.presentation.DetailViewModel
 
 @Composable
 private fun IconButton(icon: IconName, onClick: () -> Unit) {
-    Log.d("HUI", "IconButton: ${MaterialTheme.colorScheme.onPrimary}")
     TextButton(
         onClick = onClick,
         modifier = Modifier
