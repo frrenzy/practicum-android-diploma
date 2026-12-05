@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.practicum.android.diploma.common.util.NetworkResource
 import ru.practicum.android.diploma.search.domain.api.SearchInteractor
-import ru.practicum.android.diploma.search.domain.models.SearchException
 
 class SearchViewModel(
     private val searchInteractor: SearchInteractor,
@@ -58,11 +57,11 @@ class SearchViewModel(
 
         currentCoroutineContext().ensureActive()
 
-        when (result) {
+        _state.value = when (result) {
             is NetworkResource.Success -> {
                 val searchResult = result.data
 
-                _state.value = if (searchResult.items.isEmpty()) {
+                if (searchResult.items.isEmpty()) {
                     SearchState.Empty
                 } else {
                     SearchState.Content(
@@ -72,17 +71,9 @@ class SearchViewModel(
                 }
             }
 
-            is NetworkResource.Error -> {
-                _state.value = when (result.error) {
-                    is SearchException.NoInternet -> {
-                        SearchState.NoInternet
-                    }
+            is NetworkResource.NetworkError -> SearchState.NoInternet
 
-                    else -> {
-                        SearchState.ServerError
-                    }
-                }
-            }
+            is NetworkResource.Error -> SearchState.ServerError
         }
     }
 

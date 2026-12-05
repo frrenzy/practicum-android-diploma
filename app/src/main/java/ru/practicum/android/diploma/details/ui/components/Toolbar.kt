@@ -1,0 +1,60 @@
+package ru.practicum.android.diploma.details.ui.components
+
+import android.util.Log
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import org.koin.androidx.compose.koinViewModel
+import ru.practicum.android.diploma.R
+import ru.practicum.android.diploma.common.ui.components.IconName
+import ru.practicum.android.diploma.common.ui.components.LocalIcon
+import ru.practicum.android.diploma.common.ui.theme.Dimens
+import ru.practicum.android.diploma.details.presentation.DetailViewModel
+
+@Composable
+private fun IconButton(icon: IconName, onClick: () -> Unit) {
+    Log.d("HUI", "IconButton: ${MaterialTheme.colorScheme.onPrimary}")
+    TextButton(
+        onClick = onClick,
+        modifier = Modifier
+            .size(Dimens.ButtonIconSize)
+    ) {
+        LocalIcon(icon = icon)
+    }
+}
+
+@Composable
+fun Toolbar(url: String, onBackClick: () -> Unit) {
+    val viewModel = koinViewModel<DetailViewModel>()
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = Dimens.PaddingMedium, horizontal = Dimens.PaddingSmall)
+    ) {
+        IconButton(icon = IconName.ArrowBack) { onBackClick() }
+        Text(
+            text = stringResource(R.string.job),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f)
+        )
+        IconButton(icon = IconName.HeartEmpty) { }
+        IconButton(icon = IconName.Share) { viewModel.shareJob(url) }
+    }
+}
+
+@Preview
+@Composable
+private fun ToolbarPreview() {
+    Toolbar("aboba") { }
+}
