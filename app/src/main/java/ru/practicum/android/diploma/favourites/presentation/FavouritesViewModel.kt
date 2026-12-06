@@ -17,12 +17,12 @@ class FavouritesViewModel(private val interactor: FavouritesInteractor) : ViewMo
     fun load() {
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                val jobs = interactor.getJobs()
-
-                _state.value = if (jobs.isEmpty()) {
-                    State.Empty
-                } else {
-                    State.Data(jobs)
+                interactor.getJobs().collect {
+                    _state.value = if (it.isEmpty()) {
+                        State.Empty
+                    } else {
+                        State.Data(it)
+                    }
                 }
             }
         }

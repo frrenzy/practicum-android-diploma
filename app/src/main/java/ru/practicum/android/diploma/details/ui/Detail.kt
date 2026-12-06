@@ -31,7 +31,6 @@ import ru.practicum.android.diploma.details.ui.components.Terms
 import ru.practicum.android.diploma.details.ui.components.Title
 import ru.practicum.android.diploma.details.ui.components.Toolbar
 
-
 @Composable
 private fun Error() {
     Column(modifier = Modifier.fillMaxSize()) {
