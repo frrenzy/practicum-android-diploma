@@ -13,6 +13,8 @@ sealed interface SearchState {
     data class Content(
         val jobs: List<JobCard>,
         val found: Int,
+        val isNextPageLoading: Boolean = false,
+        val hasNextPage: Boolean = false,
     ) : SearchState
 
     data object Empty : SearchState

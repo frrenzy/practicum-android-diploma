@@ -7,5 +7,6 @@ interface SearchRepository {
 
     suspend fun searchJobs(
         text: String,
+        page: Int = 1,
     ): NetworkResource<SearchResult>
 }

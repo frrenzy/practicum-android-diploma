@@ -4,9 +4,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -34,6 +37,17 @@ class SearchFragment : Fragment() {
                 PracticumAndroidDiplomaTheme {
                     val query by viewModel.searchQuery.collectAsState()
                     val state by viewModel.state.collectAsState()
+                    val context = LocalContext.current
+
+                    LaunchedEffect(viewModel) {
+                        viewModel.paginationError.collect {
+                            Toast.makeText(
+                                context,
+                                R.string.search_pagination_error,
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        }
+                    }
 
                     Search(
                         query = query,
@@ -51,6 +65,7 @@ class SearchFragment : Fragment() {
                                 DetailFragment.createArgs(vacancyId),
                             )
                         },
+                        onLoadNextPage = viewModel::loadNextPage,
                     )
                 }
             }
