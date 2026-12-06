@@ -68,6 +68,7 @@ dependencies {
     implementation(composeBom)
     implementation(libs.material)
     implementation(libs.coil.compose)
+    implementation(libs.coil.svg)
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.ui)
@@ -76,6 +77,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.constraintlayout)
+    implementation(libs.logging.interceptor)
 
     testImplementation(libs.junit4)
     androidTestImplementation(libs.junit.ext)
