@@ -3,11 +3,20 @@
     <string name="team">Команда</string>
     <string name="favourites">Избранное</string>
     <string name="main">Главная</string>
+    <string name="job_experience">Требуемый опыт</string>
+    <string name="job_skills">Ключевые навыки</string>
+    <string name="marker">•</string>
+    <string name="job_contacts">Контакты</string>
+    <string name="job_email">email</string>
+    <string name="job">Вакансия</string>
+    <string name="share_job">Поделиться вакансией</string>
+    <string name="share_email">Написать email</string>
+    <string name="share_phone">Позвонить</string>
 
     <string name="salary_not_specified">Зарплата не указана</string>
+    <string name="salary_range">от %1$s до %2$s</string>
     <string name="salary_from">от %1$s</string>
     <string name="salary_to">до %1$s</string>
-    <string name="salary_range">от %1$s до %2$s</string>
 
     <string name="search_title">Поиск вакансий</string>
     <string name="search_hint">Введите запрос</string>
@@ -18,8 +27,7 @@
     <string name="search_server_error">Ошибка сервера</string>
     <string name="search_empty_message">Не удалось получить\nсписок вакансий</string>
     <string name="search_empty_counter">Таких вакансий нет</string>
-    <string name="collaborators">Команда</string>
-    <string name="collaborators_title">Над приложением работали</string>
+    <string name="favourites_empty">Список пуст</string>
 
     <plurals name="search_found">
         <item quantity="one">Найдена %d вакансия</item>

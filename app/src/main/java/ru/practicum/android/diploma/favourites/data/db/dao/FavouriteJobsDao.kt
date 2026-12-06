@@ -14,11 +14,14 @@ interface FavouriteJobsDao {
     fun getJobs(): Flow<List<JobEntity>>
 
     @Query("SELECT id FROM favourite_jobs")
-    fun getFavouriteIds(): Flow<List<String>>
+    fun getJobIds(): Flow<List<String>>
+
+    @Query("SELECT * FROM favourite_jobs WHERE id = :id")
+    fun getJob(id: String): Flow<JobEntity?>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun addJob(job: JobEntity): Long
+    suspend fun addJob(job: JobEntity)
 
     @Delete
-    suspend fun removeJob(job: JobEntity): Int
+    suspend fun removeJob(job: JobEntity)
 }

@@ -22,14 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
-import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.common.domain.models.JobCard
-import ru.practicum.android.diploma.common.domain.models.Salary
 import ru.practicum.android.diploma.common.ui.theme.Dimens
-import java.text.NumberFormat
-import java.util.Locale
 
 @Composable
 fun JobCard(
@@ -69,11 +64,7 @@ fun JobCard(
                 )
             }
 
-            Text(
-                text = formatSalary(job.salary),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            Salary(salary = job.salary)
         }
     }
 }
@@ -134,70 +125,4 @@ private fun JobLogoPlaceholder() {
         tint = MaterialTheme.colorScheme.outline,
         size = Dimens.JobLogoPlaceholderSize,
     )
-}
-
-@Composable
-private fun formatSalary(salary: Salary?): String {
-    val from = salary?.from
-    val to = salary?.to
-
-    if (from == null && to == null) {
-        return stringResource(R.string.salary_not_specified)
-    }
-
-    val amount = when {
-        from != null && to != null && from == to -> {
-            formatAmount(from)
-        }
-
-        from != null && to != null -> {
-            stringResource(
-                R.string.salary_range,
-                formatAmount(from),
-                formatAmount(to),
-            )
-        }
-
-        from != null -> {
-            stringResource(
-                R.string.salary_from,
-                formatAmount(from),
-            )
-        }
-
-        to != null -> {
-            stringResource(
-                R.string.salary_to,
-                formatAmount(to),
-            )
-        }
-
-        else -> ""
-    }
-
-    val currency = when (salary?.currency) {
-        "RUR", "RUB" -> "₽"
-        "BYR" -> "Br"
-        "USD" -> "$"
-        "EUR" -> "€"
-        "KZT" -> "₸"
-        "UAH" -> "₴"
-        "AZN" -> "₼"
-        "UZS" -> "сум"
-        "GEL" -> "₾"
-        "KGT" -> "сом"
-        "GBP" -> "£"
-        "CNY" -> "¥"
-        else -> salary?.currency.orEmpty()
-    }
-
-    return listOf(amount, currency)
-        .filter { it.isNotBlank() }
-        .joinToString(" ")
-}
-
-private fun formatAmount(amount: Int): String {
-    return NumberFormat
-        .getIntegerInstance(Locale.forLanguageTag("ru-RU"))
-        .format(amount)
 }

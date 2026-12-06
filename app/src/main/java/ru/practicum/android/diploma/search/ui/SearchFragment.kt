@@ -8,12 +8,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.common.ui.theme.PracticumAndroidDiplomaTheme
+import ru.practicum.android.diploma.details.ui.DetailFragment
 import ru.practicum.android.diploma.search.presentation.SearchViewModel
 
 class SearchFragment : Fragment() {
@@ -48,16 +48,12 @@ class SearchFragment : Fragment() {
                         onJobClick = { vacancyId ->
                             findNavController().navigate(
                                 R.id.action_searchFragment_to_detailFragment,
-                                bundleOf(VACANCY_ID_KEY to vacancyId),
+                                DetailFragment.createArgs(vacancyId),
                             )
                         },
                     )
                 }
             }
         }
-    }
-
-    companion object {
-        private const val VACANCY_ID_KEY = "vacancyId"
     }
 }
