@@ -27,5 +27,7 @@ fun JobSearchResponse.toDomain(): SearchResult {
     return SearchResult(
         found = found,
         items = items.map { it.toDomain() },
+        page = page,
+        pages = pages,
     )
 }

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -25,6 +26,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
@@ -54,6 +59,7 @@ fun Search(
     onClearClick: () -> Unit,
     onFilterClick: () -> Unit,
     onJobClick: (String) -> Unit,
+    onLoadNextPage: () -> Unit,
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
@@ -103,6 +109,7 @@ fun Search(
                     SearchResults(
                         state = state,
                         onJobClick = onJobClick,
+                        onLoadNextPage = onLoadNextPage,
                     )
                 }
 
@@ -289,7 +296,32 @@ private fun SearchLoading() {
 private fun SearchResults(
     state: SearchState.Content,
     onJobClick: (String) -> Unit,
+    onLoadNextPage: () -> Unit,
 ) {
+    val listState = rememberLazyListState()
+    val jobsCount by rememberUpdatedState(state.jobs.size)
+
+    val shouldLoadNext by remember(listState) {
+        derivedStateOf {
+            val lastVisibleItemIndex =
+                listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index
+
+            lastVisibleItemIndex != null &&
+                jobsCount > 0 &&
+                lastVisibleItemIndex >= jobsCount - 1
+        }
+    }
+
+    LaunchedEffect(shouldLoadNext, state.jobs.size) {
+        if (
+            shouldLoadNext &&
+            state.hasNextPage &&
+            !state.isNextPageLoading
+        ) {
+            onLoadNextPage()
+        }
+    }
+
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -303,6 +335,7 @@ private fun SearchResults(
         )
 
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
@@ -315,6 +348,19 @@ private fun SearchResults(
                     job = job,
                     onClick = onJobClick,
                 )
+            }
+
+            if (state.isNextPageLoading) {
+                item {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = Dimens.PaddingLarge),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        SearchLoading()
+                    }
+                }
             }
         }
     }

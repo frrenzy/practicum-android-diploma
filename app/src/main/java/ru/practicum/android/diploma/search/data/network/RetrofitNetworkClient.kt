@@ -37,6 +37,7 @@ class RetrofitNetworkClient(
                     dto.onlyWithSalary?.let {
                         put("only_with_salary", it.toString())
                     }
+                    put("page", dto.page.toString())
                 }
 
                 val response = vacanciesService.search(queryMap)

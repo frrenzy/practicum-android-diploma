@@ -19,12 +19,14 @@ class SearchRepositoryImpl(
     override suspend fun searchJobs(
         text: String,
         filters: SearchFilters,
+        page: Int,
     ): NetworkResource<SearchResult> {
         val response = networkClient.searchJobs(
             JobSearchRequest(
                 text = text,
                 salary = filters.salary,
                 onlyWithSalary = filters.onlyWithSalary.takeIf { it },
+                page = page,
             )
         )
 
