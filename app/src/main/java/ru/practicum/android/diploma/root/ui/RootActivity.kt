@@ -3,6 +3,7 @@ package ru.practicum.android.diploma.root.ui
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -12,6 +13,7 @@ import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.databinding.ActivityRootBinding
 
 class RootActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityRootBinding
 
     private val fragmentsWithoutBottomNav =
@@ -28,18 +30,38 @@ class RootActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+            val systemBars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+            )
+
+            v.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
+
+            WindowInsetsCompat.Builder(insets)
+                .setInsets(
+                    WindowInsetsCompat.Type.systemBars(),
+                    Insets.NONE
+                )
+                .build()
         }
 
         val navHostFragment =
-            supportFragmentManager.findFragmentById(R.id.root_container) as NavHostFragment
+            supportFragmentManager.findFragmentById(
+                R.id.root_container
+            ) as NavHostFragment
 
         val navController = navHostFragment.navController
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            binding.bottomNav.isVisible = !fragmentsWithoutBottomNav.contains(destination.id)
+            val showBottomNav =
+                !fragmentsWithoutBottomNav.contains(destination.id)
+
+            binding.bottomNav.isVisible = showBottomNav
+            binding.bottomNavDivider.isVisible = showBottomNav
         }
 
         binding.bottomNav.setupWithNavController(navController)

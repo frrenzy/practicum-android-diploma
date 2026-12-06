@@ -9,6 +9,7 @@ import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 import ru.practicum.android.diploma.common.di.appModule
+import ru.practicum.android.diploma.common.di.detailModule
 import ru.practicum.android.diploma.common.di.searchModule
 
 class App : Application() {
@@ -23,6 +24,7 @@ class App : Application() {
             modules(
                 appModule,
                 searchModule,
+                detailModule,
             )
         }
     }

@@ -9,6 +9,7 @@ object Dimens {
 
     val ScreenPadding = 16.dp
     val IconSize = 24.dp
+    val ButtonIconSize = 48.dp
     val SearchFieldHeight = 56.dp
     val CornerRadius = 12.dp
 
