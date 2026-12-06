@@ -1,4 +1,4 @@
-package ru.practicum.android.diploma.details.data.network
+package ru.practicum.android.diploma.common.data.converters
 
 import ru.practicum.android.diploma.common.domain.models.Address
 import ru.practicum.android.diploma.common.domain.models.Contacts
@@ -7,11 +7,9 @@ import ru.practicum.android.diploma.common.domain.models.Employment
 import ru.practicum.android.diploma.common.domain.models.Experience
 import ru.practicum.android.diploma.common.domain.models.FilterArea
 import ru.practicum.android.diploma.common.domain.models.FilterIndustry
-import ru.practicum.android.diploma.common.domain.models.JobDetail
 import ru.practicum.android.diploma.common.domain.models.Phone
 import ru.practicum.android.diploma.common.domain.models.Salary
 import ru.practicum.android.diploma.common.domain.models.Schedule
-import ru.practicum.android.diploma.search.data.dto.JobDetailDto
 import ru.practicum.android.diploma.common.data.Address as AddressDto
 import ru.practicum.android.diploma.common.data.Contacts as ContactsDto
 import ru.practicum.android.diploma.common.data.Employer as EmployerDto
@@ -23,15 +21,15 @@ import ru.practicum.android.diploma.common.data.Phone as PhoneDto
 import ru.practicum.android.diploma.common.data.Salary as SalaryDto
 import ru.practicum.android.diploma.common.data.Schedule as ScheduleDto
 
-fun AreaDto.toDomain(): FilterArea = FilterArea(
+fun FilterArea.fromDomain(): AreaDto = AreaDto(
     id = id,
     name = name,
     parentId = parentId,
-    areas = areas.map { it.toDomain() },
+    areas = areas.map { it.fromDomain() },
 )
 
-fun AddressDto?.toDomain(): Address? = this?.let {
-    Address(
+fun Address?.fromDomain(): AddressDto? = this?.let {
+    AddressDto(
         id = id,
         city = city,
         street = street,
@@ -40,78 +38,56 @@ fun AddressDto?.toDomain(): Address? = this?.let {
     )
 }
 
-fun SalaryDto?.toDomain(): Salary? = this?.let {
-    Salary(
+fun Salary?.fromDomain(): SalaryDto? = this?.let {
+    SalaryDto(
         from = from,
         to = to,
         currency = currency,
     )
 }
 
-fun ExperienceDto?.toDomain(): Experience? = this?.let {
-    Experience(
+fun Experience?.fromDomain(): ExperienceDto? = this?.let {
+    ExperienceDto(
         id = id,
         name = name,
     )
 }
 
-fun PhoneDto.toDomain(): Phone = Phone(
+fun Phone.fromDomain(): PhoneDto = PhoneDto(
     comment = comment,
     formatted = formatted,
 )
 
-fun ContactsDto?.toDomain(): Contacts? = this?.let {
-    Contacts(
+fun Contacts?.fromDomain(): ContactsDto? = this?.let {
+    ContactsDto(
         id = id,
         name = name,
         email = email,
-        phones = phones.map { it.toDomain() },
+        phones = phones.map { it.fromDomain() },
     )
 }
 
-fun EmploymentDto?.toDomain(): Employment? = this?.let {
-    Employment(
+fun Employment?.fromDomain(): EmploymentDto? = this?.let {
+    EmploymentDto(
         id = id,
         name = name,
     )
 }
 
-fun ScheduleDto?.toDomain(): Schedule? = this?.let {
-    Schedule(
+fun Schedule?.fromDomain(): ScheduleDto? = this?.let {
+    ScheduleDto(
         id = id,
         name = name,
     )
 }
 
-fun EmployerDto.toDomain(): Employer = Employer(
+fun Employer.fromDomain(): EmployerDto = EmployerDto(
     id = id,
     name = name,
     logo = logo,
 )
 
-fun IndustryDto.toDomain(): FilterIndustry = FilterIndustry(
+fun FilterIndustry.fromDomain(): IndustryDto = IndustryDto(
     id = id,
     name = name,
 )
-
-object NetworkConverter {
-    fun from(dto: JobDetailDto) =
-        with(dto) {
-            JobDetail(
-                id = id,
-                name = name,
-                description = description,
-                salary = salary.toDomain(),
-                address = address.toDomain(),
-                experience = experience.toDomain(),
-                schedule = schedule.toDomain(),
-                employment = employment.toDomain(),
-                contacts = contacts.toDomain(),
-                employer = employer.toDomain(),
-                area = area.toDomain(),
-                skills = skills,
-                url = url,
-                industry = industry.toDomain(),
-            )
-        }
-}

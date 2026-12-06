@@ -10,6 +10,7 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 import ru.practicum.android.diploma.common.di.appModule
 import ru.practicum.android.diploma.common.di.detailModule
+import ru.practicum.android.diploma.common.di.favouritesModule
 import ru.practicum.android.diploma.common.di.searchModule
 
 class App : Application() {
@@ -25,6 +26,7 @@ class App : Application() {
                 appModule,
                 searchModule,
                 detailModule,
+                favouritesModule,
             )
         }
     }
