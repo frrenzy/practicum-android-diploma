@@ -2,6 +2,7 @@ package ru.practicum.android.diploma.search.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -11,11 +12,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import ru.practicum.android.diploma.common.domain.models.JobCard
 import ru.practicum.android.diploma.common.util.NetworkResource
 import ru.practicum.android.diploma.search.domain.api.FilterInteractor
 import ru.practicum.android.diploma.search.domain.api.SearchInteractor
 import ru.practicum.android.diploma.search.domain.models.SearchFilters
+import kotlin.time.Duration.Companion.milliseconds
 
 class SearchViewModel(
     private val searchInteractor: SearchInteractor,
@@ -69,7 +72,7 @@ class SearchViewModel(
         _state.value = SearchState.Waiting
 
         searchJob = viewModelScope.launch {
-            delay(SEARCH_DEBOUNCE_DELAY)
+            delay(SEARCH_DEBOUNCE_DELAY.milliseconds)
             searchJobs(query.trim())
         }
     }
@@ -143,42 +146,44 @@ class SearchViewModel(
     }
 
     private suspend fun searchJobs(query: String) {
-        _state.value = SearchState.Loading
+        withContext(Dispatchers.IO) {
+            _state.value = SearchState.Loading
 
-        val result = searchInteractor.searchJobs(
-            text = query,
-            filters = appliedFilters,
-            page = FIRST_PAGE,
-        )
+            val result = searchInteractor.searchJobs(
+                text = query,
+                filters = appliedFilters,
+                page = FIRST_PAGE,
+            )
 
-        currentCoroutineContext().ensureActive()
+            currentCoroutineContext().ensureActive()
 
-        _state.value = when (result) {
-            is NetworkResource.Success -> {
-                val searchResult = result.data
+            _state.value = when (result) {
+                is NetworkResource.Success -> {
+                    val searchResult = result.data
 
-                currentPage = searchResult.page
-                maxPages = searchResult.pages
+                    currentPage = searchResult.page
+                    maxPages = searchResult.pages
 
-                vacanciesList.clear()
-                vacanciesList.addAll(
-                    searchResult.items.distinctBy { it.id }
-                )
-
-                if (vacanciesList.isEmpty()) {
-                    SearchState.Empty
-                } else {
-                    SearchState.Content(
-                        jobs = vacanciesList.toList(),
-                        found = searchResult.found,
-                        hasNextPage = currentPage < maxPages,
+                    vacanciesList.clear()
+                    vacanciesList.addAll(
+                        searchResult.items.distinctBy { it.id }
                     )
+
+                    if (vacanciesList.isEmpty()) {
+                        SearchState.Empty
+                    } else {
+                        SearchState.Content(
+                            jobs = vacanciesList.toList(),
+                            found = searchResult.found,
+                            hasNextPage = currentPage < maxPages,
+                        )
+                    }
                 }
+
+                is NetworkResource.NetworkError -> SearchState.NoInternet
+
+                is NetworkResource.Error -> SearchState.ServerError
             }
-
-            is NetworkResource.NetworkError -> SearchState.NoInternet
-
-            is NetworkResource.Error -> SearchState.ServerError
         }
     }
 
@@ -196,7 +201,11 @@ class SearchViewModel(
             isNextPageLoading = true
         )
 
-        nextPageJob = viewModelScope.launch {
+        nextPageJob = getNextPageJob(query, nextPage, content)
+    }
+
+    private fun getNextPageJob(query: String, nextPage: Int, content: SearchState.Content) = viewModelScope.launch {
+        withContext(Dispatchers.IO) {
             val result = searchInteractor.searchJobs(
                 text = query,
                 filters = appliedFilters,

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -33,6 +32,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import ru.practicum.android.diploma.R
+import ru.practicum.android.diploma.common.ui.components.Header
 import ru.practicum.android.diploma.common.ui.components.IconName
 import ru.practicum.android.diploma.common.ui.components.LocalIcon
 import ru.practicum.android.diploma.common.ui.theme.Dimens
@@ -56,14 +56,11 @@ fun Filters(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
     ) {
-        FilterHeader(
-            onBackClick = onBackClick,
-        )
+        Header(titleId = R.string.filter_title, onBackClick = onBackClick)
 
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
                 .padding(horizontal = Dimens.ScreenPadding),
         ) {
             Spacer(
@@ -108,40 +105,6 @@ fun Filters(
                 modifier = Modifier.height(Dimens.FilterBottomPadding),
             )
         }
-    }
-}
-
-@Composable
-private fun FilterHeader(
-    onBackClick: () -> Unit,
-) {
-    val backDescription = stringResource(R.string.filter_back)
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(Dimens.HeaderHeight)
-            .padding(horizontal = Dimens.PaddingSmall),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(
-            onClick = onBackClick,
-            modifier = Modifier
-                .size(Dimens.ButtonIconSize)
-                .semantics {
-                    contentDescription = backDescription
-                },
-        ) {
-            LocalIcon(
-                icon = IconName.ArrowBack,
-            )
-        }
-
-        Text(
-            text = stringResource(R.string.filter_title),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
     }
 }
 

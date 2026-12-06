@@ -1,5 +1,6 @@
 package ru.practicum.android.diploma.search.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -32,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -39,6 +41,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import org.koin.androidx.compose.koinViewModel
 import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.common.ui.components.Header
 import ru.practicum.android.diploma.common.ui.components.IconButton
@@ -47,6 +50,7 @@ import ru.practicum.android.diploma.common.ui.components.JobCard
 import ru.practicum.android.diploma.common.ui.components.LocalIcon
 import ru.practicum.android.diploma.common.ui.theme.Dimens
 import ru.practicum.android.diploma.search.presentation.SearchState
+import ru.practicum.android.diploma.search.presentation.SearchViewModel
 
 @Composable
 fun Search(
@@ -59,13 +63,30 @@ fun Search(
     onJobClick: (String) -> Unit,
     onLoadNextPage: () -> Unit,
 ) {
+    val viewModel = koinViewModel<SearchViewModel>()
+
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
+    val context = LocalContext.current
 
     LaunchedEffect(state) {
         if (state == SearchState.Loading) {
             keyboardController?.hide()
             focusManager.clearFocus()
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.loadFilters()
+    }
+
+    LaunchedEffect(viewModel) {
+        viewModel.paginationError.collect {
+            Toast.makeText(
+                context,
+                R.string.search_pagination_error,
+                Toast.LENGTH_SHORT,
+            ).show()
         }
     }
 
@@ -85,7 +106,6 @@ fun Search(
                 .background(MaterialTheme.colorScheme.background)
                 .padding(horizontal = Dimens.ScreenPadding),
         ) {
-
             SearchInput(
                 query = query,
                 onQueryChanged = onQueryChanged,

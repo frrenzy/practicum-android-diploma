@@ -22,24 +22,28 @@ fun Header(
     onBackClick: (() -> Unit)? = null,
     content: @Composable (() -> Unit)? = null,
 ) {
+    val hasBackIcon = onBackClick != null
+    val startPadding = if (hasBackIcon) {
+        Dimens.PaddingSmall
+    } else {
+        Dimens.ScreenPadding
+    }
+
+    val hasContent = content != null
+    val endPadding = if (hasContent) {
+        Dimens.PaddingSmall
+    } else {
+        Dimens.ScreenPadding
+    }
+
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(
-                vertical = Dimens.PaddingMedium,
-                horizontal = Dimens.PaddingSmall
-            )
+            .padding(top = Dimens.PaddingMedium)
+            .padding(start = startPadding, end = endPadding)
             .height(Dimens.HeaderHeight)
     ) {
-        val titleModifier = if (onBackClick == null) {
-            Modifier
-                .weight(1f)
-                .padding(start = Dimens.ScreenPadding)
-        } else {
-            Modifier.weight(1f)
-        }
-
         if (onBackClick != null) {
             IconButton(icon = IconName.ArrowBack, tint = MaterialTheme.colorScheme.onSurface) {
                 onBackClick()
@@ -49,7 +53,7 @@ fun Header(
         Text(
             text = stringResource(titleId),
             style = MaterialTheme.typography.titleLarge,
-            modifier = titleModifier,
+            modifier = Modifier.weight(1f),
         )
 
         content?.invoke()
