@@ -10,11 +10,15 @@ import retrofit2.converter.gson.GsonConverterFactory
 import ru.practicum.android.diploma.BuildConfig
 import ru.practicum.android.diploma.common.util.InternetConnectionService
 import ru.practicum.android.diploma.search.data.NetworkClient
+import ru.practicum.android.diploma.search.data.impl.FilterRepositoryImpl
 import ru.practicum.android.diploma.search.data.impl.SearchRepositoryImpl
 import ru.practicum.android.diploma.search.data.network.RetrofitNetworkClient
 import ru.practicum.android.diploma.search.data.network.VacanciesAPIService
+import ru.practicum.android.diploma.search.domain.api.FilterInteractor
+import ru.practicum.android.diploma.search.domain.api.FilterRepository
 import ru.practicum.android.diploma.search.domain.api.SearchInteractor
 import ru.practicum.android.diploma.search.domain.api.SearchRepository
+import ru.practicum.android.diploma.search.domain.impl.FilterInteractorImpl
 import ru.practicum.android.diploma.search.domain.impl.SearchInteractorImpl
 import ru.practicum.android.diploma.search.presentation.SearchViewModel
 
@@ -64,7 +68,15 @@ val searchModule = module {
         SearchInteractorImpl(get())
     }
 
+    single<FilterRepository> {
+        FilterRepositoryImpl(get())
+    }
+
+    single<FilterInteractor> {
+        FilterInteractorImpl(get())
+    }
+
     viewModel {
-        SearchViewModel(get())
+        SearchViewModel(get(), get())
     }
 }

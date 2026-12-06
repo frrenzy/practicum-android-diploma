@@ -31,4 +31,10 @@ object Dimens {
     val SearchErrorIllustrationWidth = 328.dp
     val SearchErrorIllustrationHeight = 223.dp
     val SearchErrorTextSpacing = 16.dp
+
+    val FilterSalaryFieldHeight = 52.dp
+    val FilterCheckboxRowHeight = 48.dp
+    val FilterButtonHeight = 60.dp
+    val FilterFieldsSpacing = 24.dp
+    val FilterBottomPadding = 24.dp
 }

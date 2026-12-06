@@ -19,6 +19,7 @@ class RootActivity : AppCompatActivity() {
     private val fragmentsWithoutBottomNav =
         listOf(
             R.id.detailFragment,
+            R.id.filterFragment,
         )
 
     override fun onCreate(savedInstanceState: Bundle?) {

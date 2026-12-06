@@ -13,10 +13,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.practicum.android.diploma.common.domain.models.JobCard
 import ru.practicum.android.diploma.common.util.NetworkResource
+import ru.practicum.android.diploma.search.domain.api.FilterInteractor
 import ru.practicum.android.diploma.search.domain.api.SearchInteractor
+import ru.practicum.android.diploma.search.domain.models.SearchFilters
 
 class SearchViewModel(
     private val searchInteractor: SearchInteractor,
+    private val filterInteractor: FilterInteractor,
 ) : ViewModel() {
 
     private val _searchQuery = MutableStateFlow("")
@@ -27,8 +30,13 @@ class SearchViewModel(
     )
     val state = _state.asStateFlow()
 
+    private val _filters = MutableStateFlow(SearchFilters())
+    val filters = _filters.asStateFlow()
+
     private val _paginationError = MutableSharedFlow<Unit>()
     val paginationError = _paginationError.asSharedFlow()
+
+    private var appliedFilters = SearchFilters()
 
     private var searchJob: Job? = null
     private var nextPageJob: Job? = null
@@ -38,6 +46,10 @@ class SearchViewModel(
     private var isNextPageLoading = false
 
     private val vacanciesList = mutableListOf<JobCard>()
+
+    fun loadFilters() {
+        _filters.value = filterInteractor.getFilters()
+    }
 
     fun onSearchQueryChanged(query: String) {
         if (_searchQuery.value == query) return
@@ -52,6 +64,8 @@ class SearchViewModel(
             return
         }
 
+        appliedFilters = _filters.value
+
         _state.value = SearchState.Waiting
 
         searchJob = viewModelScope.launch {
@@ -62,6 +76,59 @@ class SearchViewModel(
 
     fun clearSearch() {
         onSearchQueryChanged("")
+    }
+
+    fun onSalaryChanged(value: String) {
+        if (value.any { it !in '0'..'9' }) return
+
+        val salary = value.toIntOrNull()
+
+        if (value.isNotEmpty() && salary == null) return
+
+        updateFilters(
+            _filters.value.copy(
+                salary = salary,
+            )
+        )
+    }
+
+    fun onOnlyWithSalaryChanged(checked: Boolean) {
+        updateFilters(
+            _filters.value.copy(
+                onlyWithSalary = checked,
+            )
+        )
+    }
+
+    fun clearSalary() {
+        onSalaryChanged("")
+    }
+
+    fun resetFilters() {
+        filterInteractor.clearFilters()
+        _filters.value = SearchFilters()
+    }
+
+    fun applyFilters() {
+        val query = _searchQuery.value.trim()
+
+        if (query.isBlank()) return
+
+        searchJob?.cancel()
+        resetPagination()
+
+        appliedFilters = _filters.value
+
+        _state.value = SearchState.Loading
+
+        searchJob = viewModelScope.launch {
+            searchJobs(query)
+        }
+    }
+
+    private fun updateFilters(filters: SearchFilters) {
+        filterInteractor.saveFilters(filters)
+        _filters.value = filters
     }
 
     private fun resetPagination() {
@@ -80,6 +147,7 @@ class SearchViewModel(
 
         val result = searchInteractor.searchJobs(
             text = query,
+            filters = appliedFilters,
             page = FIRST_PAGE,
         )
 
@@ -131,6 +199,7 @@ class SearchViewModel(
         nextPageJob = viewModelScope.launch {
             val result = searchInteractor.searchJobs(
                 text = query,
+                filters = appliedFilters,
                 page = nextPage,
             )
 

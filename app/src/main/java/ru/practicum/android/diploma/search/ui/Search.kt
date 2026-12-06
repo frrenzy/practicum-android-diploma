@@ -54,6 +54,7 @@ import ru.practicum.android.diploma.search.presentation.SearchState
 fun Search(
     query: String,
     state: SearchState,
+    hasFilters: Boolean,
     onQueryChanged: (String) -> Unit,
     onClearClick: () -> Unit,
     onFilterClick: () -> Unit,
@@ -77,6 +78,7 @@ fun Search(
             .padding(horizontal = Dimens.ScreenPadding),
     ) {
         SearchHeader(
+            hasFilters = hasFilters,
             onFilterClick = onFilterClick,
         )
 
@@ -139,9 +141,15 @@ fun Search(
 
 @Composable
 private fun SearchHeader(
+    hasFilters: Boolean,
     onFilterClick: () -> Unit,
 ) {
     val filterDescription = stringResource(R.string.search_filters)
+
+    val (filterIcon, tint) = when (hasFilters) {
+        true -> Pair(IconName.FilterFilled, MaterialTheme.colorScheme.primary)
+        false -> Pair(IconName.FilterEmpty, MaterialTheme.colorScheme.onSurface)
+    }
 
     Row(
         modifier = Modifier
@@ -163,7 +171,8 @@ private fun SearchHeader(
             },
         ) {
             LocalIcon(
-                icon = IconName.FilterEmpty,
+                icon = filterIcon,
+                tint = tint,
             )
         }
     }
