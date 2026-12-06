@@ -1,8 +1,8 @@
 package ru.practicum.android.diploma.search.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,7 +21,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,21 +33,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import org.koin.androidx.compose.koinViewModel
 import ru.practicum.android.diploma.R
+import ru.practicum.android.diploma.common.ui.components.Header
+import ru.practicum.android.diploma.common.ui.components.IconButton
 import ru.practicum.android.diploma.common.ui.components.IconName
 import ru.practicum.android.diploma.common.ui.components.JobCard
 import ru.practicum.android.diploma.common.ui.components.LocalIcon
 import ru.practicum.android.diploma.common.ui.theme.Dimens
 import ru.practicum.android.diploma.search.presentation.SearchState
+import ru.practicum.android.diploma.search.presentation.SearchViewModel
 
 @Composable
 fun Search(
@@ -61,8 +63,11 @@ fun Search(
     onJobClick: (String) -> Unit,
     onLoadNextPage: () -> Unit,
 ) {
+    val viewModel = koinViewModel<SearchViewModel>()
+
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
+    val context = LocalContext.current
 
     LaunchedEffect(state) {
         if (state == SearchState.Loading) {
@@ -71,68 +76,88 @@ fun Search(
         }
     }
 
+    LaunchedEffect(Unit) {
+        viewModel.loadFilters()
+    }
+
+    LaunchedEffect(viewModel) {
+        viewModel.paginationError.collect {
+            Toast.makeText(
+                context,
+                R.string.search_pagination_error,
+                Toast.LENGTH_SHORT,
+            ).show()
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.ScreenPadding),
+            .background(MaterialTheme.colorScheme.background),
     ) {
         SearchHeader(
             hasFilters = hasFilters,
             onFilterClick = onFilterClick,
         )
 
-        SearchInput(
-            query = query,
-            onQueryChanged = onQueryChanged,
-            onClearClick = onClearClick,
-        )
-
-        Box(
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center,
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .padding(horizontal = Dimens.ScreenPadding),
         ) {
-            when (state) {
-                SearchState.Initial -> {
-                    SearchInitial()
-                }
+            SearchInput(
+                query = query,
+                onQueryChanged = onQueryChanged,
+                onClearClick = onClearClick,
+            )
 
-                SearchState.Waiting -> Unit
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                contentAlignment = Alignment.Center,
+            ) {
+                when (state) {
+                    SearchState.Initial -> {
+                        SearchInitial()
+                    }
 
-                SearchState.Loading -> {
-                    SearchLoading()
-                }
+                    SearchState.Waiting -> Unit
 
-                is SearchState.Content -> {
-                    SearchResults(
-                        state = state,
-                        onJobClick = onJobClick,
-                        onLoadNextPage = onLoadNextPage,
-                    )
-                }
+                    SearchState.Loading -> {
+                        SearchLoading()
+                    }
 
-                SearchState.Empty -> {
-                    SearchEmpty()
-                }
+                    is SearchState.Content -> {
+                        SearchResults(
+                            state = state,
+                            onJobClick = onJobClick,
+                            onLoadNextPage = onLoadNextPage,
+                        )
+                    }
 
-                SearchState.NoInternet -> {
-                    SearchPlaceholder(
-                        imageRes = R.drawable.img_no_internet,
-                        message = stringResource(
-                            R.string.search_no_internet
-                        ),
-                    )
-                }
+                    SearchState.Empty -> {
+                        SearchEmpty()
+                    }
 
-                SearchState.ServerError -> {
-                    SearchPlaceholder(
-                        imageRes = R.drawable.img_server_error,
-                        message = stringResource(
-                            R.string.search_server_error
-                        ),
-                    )
+                    SearchState.NoInternet -> {
+                        SearchPlaceholder(
+                            imageRes = R.drawable.img_no_internet,
+                            message = stringResource(
+                                R.string.search_no_internet
+                            ),
+                        )
+                    }
+
+                    SearchState.ServerError -> {
+                        SearchPlaceholder(
+                            imageRes = R.drawable.img_server_error,
+                            message = stringResource(
+                                R.string.search_server_error
+                            ),
+                        )
+                    }
                 }
             }
         }
@@ -144,37 +169,13 @@ private fun SearchHeader(
     hasFilters: Boolean,
     onFilterClick: () -> Unit,
 ) {
-    val filterDescription = stringResource(R.string.search_filters)
-
-    val (filterIcon, tint) = when (hasFilters) {
-        true -> Pair(IconName.FilterFilled, MaterialTheme.colorScheme.primary)
-        false -> Pair(IconName.FilterEmpty, MaterialTheme.colorScheme.onSurface)
-    }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(Dimens.SearchHeaderHeight),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.search_title),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
-
-        IconButton(
-            onClick = onFilterClick,
-            modifier = Modifier.semantics {
-                contentDescription = filterDescription
-            },
-        ) {
-            LocalIcon(
-                icon = filterIcon,
-                tint = tint,
-            )
+    Header(R.string.search_title) {
+        val (filterIcon, tint) = when (hasFilters) {
+            true -> Pair(IconName.FilterFilled, MaterialTheme.colorScheme.primary)
+            false -> Pair(IconName.FilterEmpty, MaterialTheme.colorScheme.onSurface)
         }
+
+        IconButton(icon = filterIcon, tint = tint, onClick = onFilterClick)
     }
 }
 
@@ -242,14 +243,9 @@ private fun SearchInput(
                 if (query.isNotEmpty()) {
                     IconButton(
                         onClick = onClearClick,
-                        modifier = Modifier.semantics {
-                            contentDescription = clearDescription
-                        },
-                    ) {
-                        LocalIcon(
-                            icon = IconName.Cross,
-                        )
-                    }
+                        icon = IconName.Cross,
+                        tint = MaterialTheme.colorScheme.onSurface,
+                    )
                 } else {
                     Box(
                         modifier = Modifier.padding(

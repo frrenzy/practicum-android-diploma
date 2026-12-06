@@ -27,27 +27,12 @@ import androidx.compose.ui.unit.dp
 import org.koin.androidx.compose.koinViewModel
 import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.common.domain.models.JobCard
+import ru.practicum.android.diploma.common.ui.components.Header
 import ru.practicum.android.diploma.common.ui.components.JobCard
 import ru.practicum.android.diploma.common.ui.components.Loader
 import ru.practicum.android.diploma.common.ui.theme.Dimens
 import ru.practicum.android.diploma.favourites.presentation.FavouritesViewModel
 import ru.practicum.android.diploma.favourites.presentation.FavouritesViewModel.State
-
-@Composable
-private fun FavouritesHeader() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(Dimens.SearchHeaderHeight),
-        contentAlignment = Alignment.CenterStart
-    ) {
-        Text(
-            text = stringResource(R.string.favourites),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-    }
-}
 
 @Composable
 private fun Empty() {
@@ -98,17 +83,14 @@ fun Favourites(onJobClick: (jobId: String) -> Unit) {
 
     val state by viewModel.state.collectAsState()
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = Dimens.ScreenPadding)
-    ) {
-        FavouritesHeader()
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Header(R.string.favourites)
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
+                .weight(1f)
+                .padding(horizontal = Dimens.ScreenPadding),
             contentAlignment = Alignment.Center
         ) {
             when (state) {
