@@ -20,7 +20,7 @@ object Dimens {
     val JobCardSpacing = 16.dp
     val LoaderSize = 48.dp
 
-    val SearchHeaderHeight = 64.dp
+    val HeaderHeight = 64.dp
     val SearchIllustrationWidth = 328.dp
     val SearchIllustrationHeight = 223.dp
     val SearchCounterCornerRadius = 50.dp

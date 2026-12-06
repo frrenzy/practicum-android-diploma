@@ -13,7 +13,6 @@ class InternetConnectionService(context: Context) {
 
     fun isInternetAvailable(): Boolean {
         val network = connectivityManager.activeNetwork
-            ?: return false
 
         val capabilities = connectivityManager.getNetworkCapabilities(network)
             ?: return false

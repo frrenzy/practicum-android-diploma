@@ -27,51 +27,8 @@ private fun formatSalary(salary: Salary?): String {
         return stringResource(R.string.salary_not_specified)
     }
 
-    val amount = when {
-        from != null && to != null && from == to -> {
-            formatAmount(from)
-        }
-
-        from != null && to != null -> {
-            stringResource(
-                R.string.salary_range,
-                formatAmount(from),
-                formatAmount(to),
-            )
-        }
-
-        from != null -> {
-            stringResource(
-                R.string.salary_from,
-                formatAmount(from),
-            )
-        }
-
-        to != null -> {
-            stringResource(
-                R.string.salary_to,
-                formatAmount(to),
-            )
-        }
-
-        else -> ""
-    }
-
-    val currency = when (salary?.currency) {
-        "RUR", "RUB" -> "₽"
-        "BYR" -> "Br"
-        "USD" -> "$"
-        "EUR" -> "€"
-        "KZT" -> "₸"
-        "UAH" -> "₴"
-        "AZN" -> "₼"
-        "UZS" -> "сум"
-        "GEL" -> "₾"
-        "KGT" -> "сом"
-        "GBP" -> "£"
-        "CNY" -> "¥"
-        else -> salary?.currency.orEmpty()
-    }
+    val amount = getAmount(from, to)
+    val currency = getCurrencySymbol(salary?.currency)
 
     return listOf(amount, currency)
         .filter { it.isNotBlank() }
@@ -82,4 +39,51 @@ private fun formatAmount(amount: Int): String {
     return NumberFormat
         .getIntegerInstance(Locale.forLanguageTag("ru-RU"))
         .format(amount)
+}
+
+@Composable
+private fun getAmount(from: Int?, to: Int?) = when {
+    from != null && to != null && from == to -> {
+        formatAmount(from)
+    }
+
+    from != null && to != null -> {
+        stringResource(
+            R.string.salary_range,
+            formatAmount(from),
+            formatAmount(to),
+        )
+    }
+
+    from != null -> {
+        stringResource(
+            R.string.salary_from,
+            formatAmount(from),
+        )
+    }
+
+    to != null -> {
+        stringResource(
+            R.string.salary_to,
+            formatAmount(to),
+        )
+    }
+
+    else -> ""
+}
+
+private fun getCurrencySymbol(currency: String?) = when (currency) {
+    "RUR", "RUB" -> "₽"
+    "BYR" -> "Br"
+    "USD" -> "$"
+    "EUR" -> "€"
+    "KZT" -> "₸"
+    "UAH" -> "₴"
+    "AZN" -> "₼"
+    "UZS" -> "сум"
+    "GEL" -> "₾"
+    "KGT" -> "сом"
+    "GBP" -> "£"
+    "CNY" -> "¥"
+    else -> currency.orEmpty()
 }

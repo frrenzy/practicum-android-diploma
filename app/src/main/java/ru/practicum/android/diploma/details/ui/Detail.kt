@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -19,6 +20,9 @@ import androidx.compose.ui.unit.dp
 import org.koin.androidx.compose.koinViewModel
 import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.common.domain.models.JobDetail
+import ru.practicum.android.diploma.common.ui.components.Header
+import ru.practicum.android.diploma.common.ui.components.IconButton
+import ru.practicum.android.diploma.common.ui.components.IconName
 import ru.practicum.android.diploma.common.ui.components.Loader
 import ru.practicum.android.diploma.common.ui.theme.Dimens
 import ru.practicum.android.diploma.details.presentation.DetailViewModel
@@ -29,7 +33,6 @@ import ru.practicum.android.diploma.details.ui.components.Employer
 import ru.practicum.android.diploma.details.ui.components.Skills
 import ru.practicum.android.diploma.details.ui.components.Terms
 import ru.practicum.android.diploma.details.ui.components.Title
-import ru.practicum.android.diploma.details.ui.components.Toolbar
 
 @Composable
 private fun Error() {
@@ -43,9 +46,31 @@ private fun Error() {
 }
 
 @Composable
+private fun Toolbar(url: String, onBackClick: () -> Unit) {
+    Header(titleId = R.string.job, onBackClick = onBackClick) {
+        val viewModel = koinViewModel<DetailViewModel>()
+
+        val isLiked by viewModel.isLiked.collectAsState()
+
+        val (likeIcon, tint) = when (isLiked) {
+            true -> Pair(IconName.HeartFilled, MaterialTheme.colorScheme.error)
+            false -> Pair(IconName.HeartEmpty, MaterialTheme.colorScheme.onSurface)
+        }
+
+        IconButton(icon = IconName.Share, tint = MaterialTheme.colorScheme.onSurface) {
+            viewModel.shareJob(url)
+        }
+
+        IconButton(icon = likeIcon, tint = tint) {
+            viewModel.onLike()
+        }
+    }
+}
+
+@Composable
 private fun Job(job: JobDetail, onBackClick: () -> Unit) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        Toolbar(url = job.url) { onBackClick() }
+        Toolbar(url = job.url, onBackClick = onBackClick)
 
         Column(
             verticalArrangement = Arrangement.spacedBy(24.dp),

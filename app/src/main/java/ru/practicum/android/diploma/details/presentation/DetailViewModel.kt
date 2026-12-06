@@ -1,6 +1,5 @@
 package ru.practicum.android.diploma.details.presentation
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
@@ -36,7 +35,6 @@ class DetailViewModel(
                         _job.value = State.Data(it)
                         _isLiked.value = true
                     } else {
-                        Log.d("HUI", "load: network")
                         val networkJobResource = interactor.getDetail(jobId)
 
                         _job.value = when (networkJobResource) {
