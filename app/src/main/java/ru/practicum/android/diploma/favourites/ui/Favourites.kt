@@ -2,6 +2,7 @@ package ru.practicum.android.diploma.favourites.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,6 +34,22 @@ import ru.practicum.android.diploma.favourites.presentation.FavouritesViewModel
 import ru.practicum.android.diploma.favourites.presentation.FavouritesViewModel.State
 
 @Composable
+private fun FavouritesHeader() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(Dimens.SearchHeaderHeight),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Text(
+            text = stringResource(R.string.favourites),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+    }
+}
+
+@Composable
 private fun Empty() {
     Column(
         verticalArrangement = Arrangement.Center,
@@ -60,22 +77,13 @@ private fun Empty() {
 }
 
 @Composable
-private fun JobList(jobs: List<JobCard>, onJobClick: (jobId: String) -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(Dimens.ScreenPadding)
-    ) {
-        Text(
-            text = stringResource(R.string.favourites),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.height(Dimens.SearchHeaderHeight)
-        )
-
-        LazyColumn(modifier = Modifier.fillMaxSize()) {
-            items(jobs) { job ->
-                JobCard(job = job, onClick = onJobClick)
-            }
+private fun JobList(
+    jobs: List<JobCard>,
+    onJobClick: (jobId: String) -> Unit
+) {
+    LazyColumn(modifier = Modifier.fillMaxSize()) {
+        items(jobs) { job ->
+            JobCard(job = job, onClick = onJobClick)
         }
     }
 }
@@ -90,9 +98,27 @@ fun Favourites(onJobClick: (jobId: String) -> Unit) {
 
     val state by viewModel.state.collectAsState()
 
-    when (state) {
-        is State.Loading -> Loader()
-        is State.Empty -> Empty()
-        is State.Data -> JobList(jobs = (state as State.Data).jobs, onJobClick = onJobClick)
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = Dimens.ScreenPadding)
+    ) {
+        FavouritesHeader()
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            contentAlignment = Alignment.Center
+        ) {
+            when (state) {
+                is State.Loading -> Loader()
+                is State.Empty -> Empty()
+                is State.Data -> JobList(
+                    jobs = (state as State.Data).jobs,
+                    onJobClick = onJobClick
+                )
+            }
+        }
     }
 }

@@ -13,10 +13,17 @@ import ru.practicum.android.diploma.common.ui.theme.PracticumAndroidDiplomaTheme
 import ru.practicum.android.diploma.details.ui.DetailFragment
 
 class FavouritesFragment : Fragment() {
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        val openJobDetail = { findNavController().navigate(R.id.action_favouritesFragment_to_detailFragment) }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         return ComposeView(requireContext()).apply {
-            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setViewCompositionStrategy(
+                ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
+            )
+
             setContent {
                 PracticumAndroidDiplomaTheme {
                     Favourites { jobId ->
