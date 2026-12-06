@@ -11,7 +11,11 @@ class SearchInteractorImpl(
 
     override suspend fun searchJobs(
         text: String,
+        page: Int,
     ): NetworkResource<SearchResult> {
-        return repository.searchJobs(text)
+        return repository.searchJobs(
+            text = text,
+            page = page,
+        )
     }
 }

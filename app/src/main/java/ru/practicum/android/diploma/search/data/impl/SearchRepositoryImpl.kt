@@ -17,9 +17,13 @@ class SearchRepositoryImpl(
 
     override suspend fun searchJobs(
         text: String,
+        page: Int,
     ): NetworkResource<SearchResult> {
         val response = networkClient.searchJobs(
-            JobSearchRequest(text = text)
+            JobSearchRequest(
+                text = text,
+                page = page,
+            )
         )
 
         return when (response.resultCode) {
