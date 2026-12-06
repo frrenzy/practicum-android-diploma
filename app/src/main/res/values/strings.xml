@@ -35,4 +35,16 @@
         <item quantity="many">Найдено %d вакансий</item>
         <item quantity="other">Найдено %d вакансий</item>
     </plurals>
+
+    <string name="collaborators">Команда</string>
+    <string name="collaborators_title">Над приложением работали</string>
+
+    <string name="filter_title">Настройки фильтрации</string>
+    <string name="filter_back">Назад</string>
+    <string name="filter_salary_label">Ожидаемая зарплата</string>
+    <string name="filter_salary_hint">Введите сумму</string>
+    <string name="filter_clear_salary">Очистить зарплату</string>
+    <string name="filter_only_with_salary">Не показывать без зарплаты</string>
+    <string name="filter_apply">Применить</string>
+    <string name="filter_reset">Сбросить</string>
 </resources>

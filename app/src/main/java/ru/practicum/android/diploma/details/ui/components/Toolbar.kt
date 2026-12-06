@@ -1,6 +1,5 @@
 package ru.practicum.android.diploma.details.ui.components
 
-import android.util.Log
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -24,9 +23,7 @@ import ru.practicum.android.diploma.common.ui.theme.Dimens
 import ru.practicum.android.diploma.details.presentation.DetailViewModel
 
 @Composable
-private fun IconButton(icon: IconName, onClick: () -> Unit) {
-    Log.d("HUI", "IconButton: ${MaterialTheme.colorScheme.onPrimary}")
-
+private fun IconButton(icon: IconName, tint: Color, onClick: () -> Unit) {
     TextButton(
         onClick = onClick,
         modifier = Modifier
@@ -55,7 +52,7 @@ fun Toolbar(url: String, onBackClick: () -> Unit) {
                 horizontal = Dimens.PaddingSmall
             )
     ) {
-        IconButton(icon = IconName.ArrowBack) {
+        IconButton(icon = IconName.ArrowBack, tint = MaterialTheme.colorScheme.onSurface) {
             onBackClick()
         }
 
@@ -65,11 +62,13 @@ fun Toolbar(url: String, onBackClick: () -> Unit) {
             modifier = Modifier.weight(1f)
         )
 
-        IconButton(icon = IconName.Share) {
+        IconButton(icon = IconName.Share, tint = MaterialTheme.colorScheme.onSurface) {
             viewModel.shareJob(url)
         }
 
-        IconButton(icon = IconName.HeartEmpty) { }
+        IconButton(icon = likeIcon, tint = tint) {
+            viewModel.onLike()
+        }
     }
 }
 

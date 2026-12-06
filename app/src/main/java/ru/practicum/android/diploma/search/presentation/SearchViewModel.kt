@@ -10,10 +10,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.practicum.android.diploma.common.util.NetworkResource
+import ru.practicum.android.diploma.search.domain.api.FilterInteractor
 import ru.practicum.android.diploma.search.domain.api.SearchInteractor
+import ru.practicum.android.diploma.search.domain.models.SearchFilters
 
 class SearchViewModel(
     private val searchInteractor: SearchInteractor,
+    private val filterInteractor: FilterInteractor,
 ) : ViewModel() {
 
     private val _searchQuery = MutableStateFlow("")
@@ -23,6 +26,11 @@ class SearchViewModel(
         SearchState.Initial
     )
     val state = _state.asStateFlow()
+
+    private val _filters = MutableStateFlow(
+        filterInteractor.getFilters()
+    )
+    val filters = _filters.asStateFlow()
 
     private var searchJob: Job? = null
 
@@ -50,10 +58,61 @@ class SearchViewModel(
         onSearchQueryChanged("")
     }
 
+    fun onSalaryChanged(value: String) {
+        if (value.any { it !in '0'..'9' }) return
+
+        val salary = value.toIntOrNull()
+
+        if (value.isNotEmpty() && salary == null) return
+
+        updateFilters(
+            _filters.value.copy(
+                salary = salary,
+            )
+        )
+    }
+
+    fun onOnlyWithSalaryChanged(checked: Boolean) {
+        updateFilters(
+            _filters.value.copy(
+                onlyWithSalary = checked,
+            )
+        )
+    }
+
+    fun clearSalary() {
+        onSalaryChanged("")
+    }
+
+    fun resetFilters() {
+        filterInteractor.clearFilters()
+        _filters.value = SearchFilters()
+    }
+
+    fun applyFilters() {
+        val query = _searchQuery.value.trim()
+
+        if (query.isBlank()) return
+
+        searchJob?.cancel()
+
+        searchJob = viewModelScope.launch {
+            searchJobs(query)
+        }
+    }
+
+    private fun updateFilters(filters: SearchFilters) {
+        filterInteractor.saveFilters(filters)
+        _filters.value = filters
+    }
+
     private suspend fun searchJobs(query: String) {
         _state.value = SearchState.Loading
 
-        val result = searchInteractor.searchJobs(query)
+        val result = searchInteractor.searchJobs(
+            text = query,
+            filters = _filters.value,
+        )
 
         currentCoroutineContext().ensureActive()
 

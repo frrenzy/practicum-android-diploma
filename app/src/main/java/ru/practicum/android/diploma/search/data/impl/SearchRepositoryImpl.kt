@@ -9,6 +9,7 @@ import ru.practicum.android.diploma.search.data.dto.JobSearchRequest
 import ru.practicum.android.diploma.search.data.dto.JobSearchResponse
 import ru.practicum.android.diploma.search.data.mapper.toDomain
 import ru.practicum.android.diploma.search.domain.api.SearchRepository
+import ru.practicum.android.diploma.search.domain.models.SearchFilters
 import ru.practicum.android.diploma.search.domain.models.SearchResult
 
 class SearchRepositoryImpl(
@@ -17,9 +18,14 @@ class SearchRepositoryImpl(
 
     override suspend fun searchJobs(
         text: String,
+        filters: SearchFilters,
     ): NetworkResource<SearchResult> {
         val response = networkClient.searchJobs(
-            JobSearchRequest(text = text)
+            JobSearchRequest(
+                text = text,
+                salary = filters.salary,
+                onlyWithSalary = filters.onlyWithSalary.takeIf { it },
+            )
         )
 
         return when (response.resultCode) {

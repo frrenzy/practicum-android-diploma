@@ -10,7 +10,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import org.koin.androidx.viewmodel.ext.android.activityViewModel
 import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.common.ui.theme.PracticumAndroidDiplomaTheme
 import ru.practicum.android.diploma.details.ui.DetailFragment
@@ -18,7 +18,7 @@ import ru.practicum.android.diploma.search.presentation.SearchViewModel
 
 class SearchFragment : Fragment() {
 
-    private val viewModel: SearchViewModel by viewModel()
+    private val viewModel: SearchViewModel by activityViewModel()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,10 +34,12 @@ class SearchFragment : Fragment() {
                 PracticumAndroidDiplomaTheme {
                     val query by viewModel.searchQuery.collectAsState()
                     val state by viewModel.state.collectAsState()
+                    val filters by viewModel.filters.collectAsState()
 
                     Search(
                         query = query,
                         state = state,
+                        hasFilters = filters.hasFilters,
                         onQueryChanged = viewModel::onSearchQueryChanged,
                         onClearClick = viewModel::clearSearch,
                         onFilterClick = {
