@@ -120,7 +120,7 @@ private fun FilterHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(Dimens.SearchHeaderHeight)
+            .height(Dimens.HeaderHeight)
             .padding(horizontal = Dimens.PaddingSmall),
         verticalAlignment = Alignment.CenterVertically,
     ) {

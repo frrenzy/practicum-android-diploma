@@ -10,22 +10,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import ru.practicum.android.diploma.R
+import ru.practicum.android.diploma.common.ui.components.Header
 import ru.practicum.android.diploma.common.ui.theme.Dimens
 
 @Composable
 fun Collaborators() {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = Dimens.ScreenPadding)
-    ) {
-        Text(
-            text = stringResource(R.string.collaborators),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(vertical = Dimens.PaddingLarge)
-        )
+    Column(modifier = Modifier.fillMaxSize()) {
+        Header(R.string.collaborators)
 
-        Column(verticalArrangement = Arrangement.spacedBy(Dimens.PaddingMedium)) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(Dimens.PaddingMedium),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = Dimens.ScreenPadding)
+        ) {
             Text(
                 text = stringResource(R.string.collaborators_title),
                 style = MaterialTheme.typography.headlineLarge,
