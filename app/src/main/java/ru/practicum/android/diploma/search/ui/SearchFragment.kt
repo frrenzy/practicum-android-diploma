@@ -40,6 +40,10 @@ class SearchFragment : Fragment() {
                     val filters by viewModel.filters.collectAsState()
                     val context = LocalContext.current
 
+                    LaunchedEffect(Unit) {
+                        viewModel.loadFilters()
+                    }
+
                     LaunchedEffect(viewModel) {
                         viewModel.paginationError.collect {
                             Toast.makeText(

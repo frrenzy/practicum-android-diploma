@@ -146,6 +146,11 @@ private fun SearchHeader(
 ) {
     val filterDescription = stringResource(R.string.search_filters)
 
+    val (filterIcon, tint) = when (hasFilters) {
+        true -> Pair(IconName.FilterFilled, MaterialTheme.colorScheme.primary)
+        false -> Pair(IconName.FilterEmpty, MaterialTheme.colorScheme.onSurface)
+    }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -166,16 +171,8 @@ private fun SearchHeader(
             },
         ) {
             LocalIcon(
-                icon = if (hasFilters) {
-                    IconName.FilterFilled
-                } else {
-                    IconName.FilterEmpty
-                },
-                tint = if (hasFilters) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                },
+                icon = filterIcon,
+                tint = tint,
             )
         }
     }

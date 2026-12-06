@@ -30,15 +30,13 @@ class SearchViewModel(
     )
     val state = _state.asStateFlow()
 
-    private val _filters = MutableStateFlow(
-        filterInteractor.getFilters()
-    )
+    private val _filters = MutableStateFlow(SearchFilters())
     val filters = _filters.asStateFlow()
 
     private val _paginationError = MutableSharedFlow<Unit>()
     val paginationError = _paginationError.asSharedFlow()
 
-    private var appliedFilters = _filters.value
+    private var appliedFilters = SearchFilters()
 
     private var searchJob: Job? = null
     private var nextPageJob: Job? = null
@@ -48,6 +46,10 @@ class SearchViewModel(
     private var isNextPageLoading = false
 
     private val vacanciesList = mutableListOf<JobCard>()
+
+    fun loadFilters() {
+        _filters.value = filterInteractor.getFilters()
+    }
 
     fun onSearchQueryChanged(query: String) {
         if (_searchQuery.value == query) return
