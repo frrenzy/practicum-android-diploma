@@ -39,7 +39,9 @@ class SearchRepositoryImpl(
                 } catch (exception: CancellationException) {
                     throw exception
                 } catch (_: RuntimeException) {
-                    NetworkResource.NetworkError
+                    NetworkResource.Error(
+                        errorMessage = "mapping error"
+                    )
                 }
             }
 
