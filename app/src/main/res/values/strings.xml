@@ -27,7 +27,8 @@
     <string name="search_server_error">Ошибка сервера</string>
     <string name="search_empty_message">Не удалось получить\nсписок вакансий</string>
     <string name="search_empty_counter">Таких вакансий нет</string>
-    <string name="search_pagination_error">Не удалось загрузить вакансии</string>
+    <string name="search_pagination_no_internet">Проверьте подключение к интернету</string>
+    <string name="search_pagination_error">Произошла ошибка</string>
     <string name="favourites_empty">Список пуст</string>
 
     <plurals name="search_found">

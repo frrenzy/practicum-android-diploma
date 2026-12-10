@@ -36,7 +36,7 @@ class SearchViewModel(
     private val _filters = MutableStateFlow(SearchFilters())
     val filters = _filters.asStateFlow()
 
-    private val _paginationError = MutableSharedFlow<Unit>()
+    private val _paginationError = MutableSharedFlow<PaginationError>()
     val paginationError = _paginationError.asSharedFlow()
 
     private var appliedFilters = SearchFilters()
@@ -146,44 +146,46 @@ class SearchViewModel(
     }
 
     private suspend fun searchJobs(query: String) {
-        withContext(Dispatchers.IO) {
-            _state.value = SearchState.Loading
+        _state.value = SearchState.Loading
 
-            val result = searchInteractor.searchJobs(
+        val filters = appliedFilters
+
+        val result = withContext(Dispatchers.IO) {
+            searchInteractor.searchJobs(
                 text = query,
-                filters = appliedFilters,
+                filters = filters,
                 page = FIRST_PAGE,
             )
+        }
 
-            currentCoroutineContext().ensureActive()
+        currentCoroutineContext().ensureActive()
 
-            _state.value = when (result) {
-                is NetworkResource.Success -> {
-                    val searchResult = result.data
+        _state.value = when (result) {
+            is NetworkResource.Success -> {
+                val searchResult = result.data
 
-                    currentPage = searchResult.page
-                    maxPages = searchResult.pages
+                currentPage = searchResult.page
+                maxPages = searchResult.pages
 
-                    vacanciesList.clear()
-                    vacanciesList.addAll(
-                        searchResult.items.distinctBy { it.id }
+                vacanciesList.clear()
+                vacanciesList.addAll(
+                    searchResult.items.distinctBy { it.id }
+                )
+
+                if (vacanciesList.isEmpty()) {
+                    SearchState.Empty
+                } else {
+                    SearchState.Content(
+                        jobs = vacanciesList.toList(),
+                        found = searchResult.found,
+                        hasNextPage = currentPage < maxPages,
                     )
-
-                    if (vacanciesList.isEmpty()) {
-                        SearchState.Empty
-                    } else {
-                        SearchState.Content(
-                            jobs = vacanciesList.toList(),
-                            found = searchResult.found,
-                            hasNextPage = currentPage < maxPages,
-                        )
-                    }
                 }
-
-                is NetworkResource.NetworkError -> SearchState.NoInternet
-
-                is NetworkResource.Error -> SearchState.ServerError
             }
+
+            is NetworkResource.NetworkError -> SearchState.NoInternet
+
+            is NetworkResource.Error -> SearchState.ServerError
         }
     }
 
@@ -204,63 +206,82 @@ class SearchViewModel(
         nextPageJob = getNextPageJob(query, nextPage, content)
     }
 
-    private fun getNextPageJob(query: String, nextPage: Int, content: SearchState.Content) = viewModelScope.launch {
-        withContext(Dispatchers.IO) {
-            val result = searchInteractor.searchJobs(
+    private fun getNextPageJob(
+        query: String,
+        nextPage: Int,
+        content: SearchState.Content,
+    ) = viewModelScope.launch {
+        val filters = appliedFilters
+
+        val result = withContext(Dispatchers.IO) {
+            searchInteractor.searchJobs(
                 text = query,
-                filters = appliedFilters,
+                filters = filters,
                 page = nextPage,
             )
+        }
 
-            currentCoroutineContext().ensureActive()
+        currentCoroutineContext().ensureActive()
 
-            isNextPageLoading = false
+        isNextPageLoading = false
 
-            when (result) {
-                is NetworkResource.Success -> {
-                    val searchResult = result.data
+        when (result) {
+            is NetworkResource.Success -> {
+                val searchResult = result.data
 
-                    if (searchResult.page == nextPage) {
-                        currentPage = searchResult.page
-                        maxPages = searchResult.pages
+                if (searchResult.page == nextPage) {
+                    currentPage = searchResult.page
+                    maxPages = searchResult.pages
 
-                        val existingIds = vacanciesList
-                            .map { it.id }
-                            .toMutableSet()
+                    val existingIds = vacanciesList
+                        .map { it.id }
+                        .toMutableSet()
 
-                        val newJobs = searchResult.items.filter {
-                            existingIds.add(it.id)
-                        }
-
-                        vacanciesList.addAll(newJobs)
-
-                        _state.value = SearchState.Content(
-                            jobs = vacanciesList.toList(),
-                            found = searchResult.found,
-                            isNextPageLoading = false,
-                            hasNextPage = currentPage < maxPages,
-                        )
-                    } else {
-                        handlePaginationError(content)
+                    val newJobs = searchResult.items.filter {
+                        existingIds.add(it.id)
                     }
-                }
 
-                is NetworkResource.NetworkError,
-                is NetworkResource.Error -> {
-                    handlePaginationError(content)
+                    vacanciesList.addAll(newJobs)
+
+                    _state.value = SearchState.Content(
+                        jobs = vacanciesList.toList(),
+                        found = searchResult.found,
+                        isNextPageLoading = false,
+                        hasNextPage = currentPage < maxPages,
+                    )
+                } else {
+                    handlePaginationError(
+                        content = content,
+                        error = PaginationError.SERVER_ERROR,
+                    )
                 }
+            }
+
+            is NetworkResource.NetworkError -> {
+                handlePaginationError(
+                    content = content,
+                    error = PaginationError.NO_INTERNET,
+                )
+            }
+
+            is NetworkResource.Error -> {
+                handlePaginationError(
+                    content = content,
+                    error = PaginationError.SERVER_ERROR,
+                )
             }
         }
     }
 
     private suspend fun handlePaginationError(
-        content: SearchState.Content
+        content: SearchState.Content,
+        error: PaginationError,
     ) {
         _state.value = content.copy(
             isNextPageLoading = false
         )
 
-        _paginationError.emit(Unit)
+        _paginationError.emit(error)
     }
 
     companion object {
