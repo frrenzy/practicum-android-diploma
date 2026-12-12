@@ -3,6 +3,7 @@ package ru.practicum.android.diploma.favourites.data
 import kotlinx.coroutines.flow.map
 import ru.practicum.android.diploma.common.data.converters.JobConverter
 import ru.practicum.android.diploma.common.domain.models.JobDetail
+import ru.practicum.android.diploma.common.util.asDbResult
 import ru.practicum.android.diploma.favourites.data.db.dao.FavouriteJobsDao
 import ru.practicum.android.diploma.favourites.domain.FavouritesRepository
 
@@ -14,6 +15,7 @@ class FavouritesRepositoryImpl(
     override fun getFavouriteJobs() = dao
         .getJobs()
         .map { jobs -> jobs.map { converter.mapCard(it) } }
+        .asDbResult()
 
     override fun getFavouriteJobIds() = dao.getJobIds()
 
