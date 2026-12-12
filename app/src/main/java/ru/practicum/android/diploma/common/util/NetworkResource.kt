@@ -6,7 +6,8 @@ sealed interface NetworkResource<out T> {
         val data: T,
     ) : NetworkResource<T>
 
+    object NetworkError : NetworkResource<Nothing>
     data class Error(
-        val error: Throwable,
+        val errorMessage: String,
     ) : NetworkResource<Nothing>
 }

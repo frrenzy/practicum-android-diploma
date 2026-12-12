@@ -9,6 +9,7 @@ import ru.practicum.android.diploma.common.data.FilterArea
 import ru.practicum.android.diploma.common.data.FilterIndustry
 import ru.practicum.android.diploma.common.data.Salary
 import ru.practicum.android.diploma.common.data.Schedule
+import ru.practicum.android.diploma.common.util.Response
 
 data class JobDetailDto(
     val id: String,
@@ -25,4 +26,4 @@ data class JobDetailDto(
     val skills: List<String>,
     val url: String,
     val industry: FilterIndustry,
-)
+) : Response()

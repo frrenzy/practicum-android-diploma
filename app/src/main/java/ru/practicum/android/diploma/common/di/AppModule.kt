@@ -6,6 +6,7 @@ import com.google.gson.Gson
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import ru.practicum.android.diploma.App
+import ru.practicum.android.diploma.common.data.converters.JobConverter
 import ru.practicum.android.diploma.common.data.db.AppDatabase
 import ru.practicum.android.diploma.common.data.db.DbTypeConverter
 
@@ -21,6 +22,10 @@ val appModule = module {
 
     single {
         DbTypeConverter(get())
+    }
+
+    single {
+        JobConverter
     }
 
     single {

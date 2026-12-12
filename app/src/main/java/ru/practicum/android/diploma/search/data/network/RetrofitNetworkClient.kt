@@ -1,9 +1,13 @@
 package ru.practicum.android.diploma.search.data.network
 
+import kotlinx.coroutines.CancellationException
 import okio.IOException
 import ru.practicum.android.diploma.common.util.InternetConnectionService
 import ru.practicum.android.diploma.common.util.Response
 import ru.practicum.android.diploma.search.data.NetworkClient
+import ru.practicum.android.diploma.search.data.NetworkClient.Companion.error
+import ru.practicum.android.diploma.search.data.NetworkClient.Companion.noInternet
+import ru.practicum.android.diploma.search.data.NetworkClient.Companion.ok
 import ru.practicum.android.diploma.search.data.dto.JobDetailRequest
 import ru.practicum.android.diploma.search.data.dto.JobSearchRequest
 
@@ -11,23 +15,32 @@ class RetrofitNetworkClient(
     private val vacanciesService: VacanciesAPIService,
     private val internetConnectionService: InternetConnectionService
 ) : NetworkClient {
+
     override suspend fun searchJobs(dto: JobSearchRequest): Response {
         if (!internetConnectionService.isInternetAvailable()) {
-            return Response().apply { resultCode = noInternet }
+            return Response().apply {
+                resultCode = noInternet
+            }
         }
 
-        try {
-            val queryMap = buildMap {
-                dto.salary?.let { put("salary", it.toString()) }
-                dto.onlyWithSalary?.let { put("only_with_salary", it.toString()) }
-            }
+        return try {
+            val queryMap = getSearchQuery(dto)
+
             val response = vacanciesService.search(queryMap)
 
-            return response.apply { resultCode = ok }
+            response.apply {
+                resultCode = ok
+            }
+        } catch (exception: CancellationException) {
+            throw exception
         } catch (_: IOException) {
-            return Response().apply { resultCode = noInternet }
+            Response().apply {
+                resultCode = noInternet
+            }
         } catch (_: Throwable) {
-            return Response().apply { resultCode = error }
+            Response().apply {
+                resultCode = error
+            }
         }
     }
 
@@ -36,18 +49,25 @@ class RetrofitNetworkClient(
             return Response().apply { resultCode = noInternet }
         }
 
-        try {
+        return try {
             val response = vacanciesService.getDetail(dto.id)
 
-            return response.apply { resultCode = ok }
-        } catch (_: Throwable) {
-            return Response().apply { resultCode = error }
+            response.apply { resultCode = ok }
+        } catch (e: Throwable) {
+            Response().apply { resultCode = error }
         }
     }
 
-    companion object {
-        const val ok = 200
-        const val error = 500
-        const val noInternet = 501
+    private fun getSearchQuery(dto: JobSearchRequest) = buildMap {
+        dto.text?.let {
+            put("text", it)
+        }
+        dto.salary?.let {
+            put("salary", it.toString())
+        }
+        dto.onlyWithSalary?.let {
+            put("only_with_salary", it.toString())
+        }
+        put("page", dto.page.toString())
     }
 }

@@ -4,21 +4,58 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import org.koin.androidx.viewmodel.ext.android.activityViewModel
 import ru.practicum.android.diploma.R
+import ru.practicum.android.diploma.common.ui.theme.PracticumAndroidDiplomaTheme
+import ru.practicum.android.diploma.details.ui.DetailFragment
+import ru.practicum.android.diploma.search.presentation.SearchViewModel
 
 class SearchFragment : Fragment() {
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+
+    private val viewModel: SearchViewModel by activityViewModel()
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): View {
         return ComposeView(requireContext()).apply {
-            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setViewCompositionStrategy(
+                ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
+            )
+
             setContent {
-                Search(
-                    onFilterClick = { findNavController().navigate(R.id.action_searchFragment_to_filterFragment) },
-                    onJobClick = { findNavController().navigate(R.id.action_searchFragment_to_detailFragment) }
-                )
+                PracticumAndroidDiplomaTheme {
+                    val query by viewModel.searchQuery.collectAsState()
+                    val state by viewModel.state.collectAsState()
+                    val filters by viewModel.filters.collectAsState()
+
+                    Search(
+                        query = query,
+                        state = state,
+                        hasFilters = filters.hasFilters,
+                        onQueryChanged = viewModel::onSearchQueryChanged,
+                        onClearClick = viewModel::clearSearch,
+                        onFilterClick = {
+                            findNavController().navigate(
+                                R.id.action_searchFragment_to_filterFragment
+                            )
+                        },
+                        onJobClick = { vacancyId ->
+                            findNavController().navigate(
+                                R.id.action_searchFragment_to_detailFragment,
+                                DetailFragment.createArgs(vacancyId),
+                            )
+                        },
+                        onLoadNextPage = viewModel::loadNextPage,
+                    )
+                }
             }
         }
     }

@@ -1,12 +1,5 @@
 package ru.practicum.android.diploma.search.data.dto
 
-data class JobsDto(
-    val found: Int,
-    val pages: Int,
-    val page: Int,
-    val items: List<VacancyCard>,
-)
-
 data class VacancyCard(
     val id: String,
     val name: String,
