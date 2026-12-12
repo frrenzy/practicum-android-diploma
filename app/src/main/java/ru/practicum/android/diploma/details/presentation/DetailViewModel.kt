@@ -47,7 +47,11 @@ class DetailViewModel(
                         _isLiked.value = false
                     }
                 }
+            }
+        }
 
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
                 favouritesInteractor.getFavouriteJobIds().collect {
                     if (_job.value is State.Data) {
                         _isLiked.value = it.contains((_job.value as State.Data).job.id)
