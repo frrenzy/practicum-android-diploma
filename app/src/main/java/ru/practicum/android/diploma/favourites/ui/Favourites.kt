@@ -1,5 +1,6 @@
 package ru.practicum.android.diploma.favourites.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -62,6 +64,33 @@ private fun Empty() {
 }
 
 @Composable
+private fun Error() {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Image(
+            painter = painterResource(R.drawable.img_search_empty),
+            contentDescription = null,
+            modifier = Modifier.size(328.dp, 223.dp)
+        )
+
+        Spacer(
+            modifier = Modifier.height(
+                Dimens.SearchErrorTextSpacing
+            ),
+        )
+
+        Text(
+            text = stringResource(R.string.search_empty_message),
+            style = MaterialTheme.typography.titleLarge,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
 private fun JobList(
     jobs: List<JobCard>,
     onJobClick: (jobId: String) -> Unit
@@ -76,9 +105,20 @@ private fun JobList(
 @Composable
 fun Favourites(onJobClick: (jobId: String) -> Unit) {
     val viewModel = koinViewModel<FavouritesViewModel>()
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.load()
+    }
+
+    LaunchedEffect(viewModel) {
+        viewModel.error.collect {
+            Toast.makeText(
+                context,
+                R.string.search_empty_message,
+                Toast.LENGTH_SHORT,
+            ).show()
+        }
     }
 
     val state by viewModel.state.collectAsState()
@@ -96,6 +136,7 @@ fun Favourites(onJobClick: (jobId: String) -> Unit) {
             when (state) {
                 is State.Loading -> Loader()
                 is State.Empty -> Empty()
+                is State.Error -> Error()
                 is State.Data -> JobList(
                     jobs = (state as State.Data).jobs,
                     onJobClick = onJobClick
